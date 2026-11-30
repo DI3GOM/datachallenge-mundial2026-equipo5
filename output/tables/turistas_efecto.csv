@@ -1,0 +1,33 @@
+sede,efecto,p,indicador,base,ciudades_control
+CDMX,10.0566,0.4643,Turistas por cuarto disponible (total),mar–may,28
+Guadalajara,11.4693,0.3929,Turistas por cuarto disponible (total),mar–may,28
+Monterrey,11.4588,0.3929,Turistas por cuarto disponible (total),mar–may,28
+Promedio de las 3 sedes,10.9949,0.1717,Turistas por cuarto disponible (total),mar–may,28
+CDMX,5.9647,0.6429,Turistas por cuarto disponible (total),solo mayo,28
+Guadalajara,-5.2718,0.6786,Turistas por cuarto disponible (total),solo mayo,28
+Monterrey,4.6574,0.7143,Turistas por cuarto disponible (total),solo mayo,28
+Promedio de las 3 sedes,1.7834,0.834,Turistas por cuarto disponible (total),solo mayo,28
+CDMX,3.9696,0.7143,Turistas por cuarto: residentes en México,mar–may,28
+Guadalajara,10.357,0.5357,Turistas por cuarto: residentes en México,mar–may,28
+Monterrey,7.4235,0.7143,Turistas por cuarto: residentes en México,mar–may,28
+Promedio de las 3 sedes,7.25,0.3971,Turistas por cuarto: residentes en México,mar–may,28
+CDMX,-0.683,1.0,Turistas por cuarto: residentes en México,solo mayo,28
+Guadalajara,-6.2515,0.6429,Turistas por cuarto: residentes en México,solo mayo,28
+Monterrey,-1.5916,0.9286,Turistas por cuarto: residentes en México,solo mayo,28
+Promedio de las 3 sedes,-2.842,0.7277,Turistas por cuarto: residentes en México,solo mayo,28
+CDMX,43.6187,0.1071,Turistas por cuarto: no residentes,mar–may,28
+Guadalajara,30.081,0.1786,Turistas por cuarto: no residentes,mar–may,28
+Monterrey,37.7158,0.1429,Turistas por cuarto: no residentes,mar–may,28
+Promedio de las 3 sedes,37.1385,0.065,Turistas por cuarto: no residentes,mar–may,28
+CDMX,42.5756,0.2143,Turistas por cuarto: no residentes,solo mayo,28
+Guadalajara,8.907,0.75,Turistas por cuarto: no residentes,solo mayo,28
+Monterrey,39.2073,0.2143,Turistas por cuarto: no residentes,solo mayo,28
+Promedio de las 3 sedes,30.23,0.1709,Turistas por cuarto: no residentes,solo mayo,28
+CDMX,-0.6102,0.8214,Ocupación hotelera (puntos porcentuales),mar–may,28
+Guadalajara,5.2403,0.3214,Ocupación hotelera (puntos porcentuales),mar–may,28
+Monterrey,5.9872,0.2143,Ocupación hotelera (puntos porcentuales),mar–may,28
+Promedio de las 3 sedes,3.5391,0.2565,Ocupación hotelera (puntos porcentuales),mar–may,28
+CDMX,-3.1111,0.5,Ocupación hotelera (puntos porcentuales),solo mayo,28
+Guadalajara,-2.7361,0.5357,Ocupación hotelera (puntos porcentuales),solo mayo,28
+Monterrey,5.2397,0.3214,Ocupación hotelera (puntos porcentuales),solo mayo,28
+Promedio de las 3 sedes,-0.2025,0.9606,Ocupación hotelera (puntos porcentuales),solo mayo,28

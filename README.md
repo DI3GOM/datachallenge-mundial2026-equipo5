@@ -155,6 +155,28 @@ Detalle en [`docs/prueba_nacional.md`](docs/prueba_nacional.md).
 - `output/tables/nacional_*.csv`
 - `output/figures/fig_nacional.png`
 
+## Choque de turistas: DataTur (`code/10_datatur.py` y `code/11_turistas.py`)
+
+Para saber si el alza de precios viene de los visitantes, medimos cuántos turistas más de
+lo normal llegaron a los hoteles de cada sede, por semana, con el monitoreo hotelero de
+Sectur ([DataTur](http://monitoreohotelero.sectur.gob.mx/Reportes/Menu.aspx), reporte
+"Ocupación en hoteles y moteles por centro turístico, corte semanal").
+
+**Datos:** 44 centros turísticos, de 2023 a la semana 47 de 2026, con llegada de turistas y
+ocupación separadas en residentes en México y no residentes.
+- `10_datatur.py` hace la misma consulta que el generador de reportes del sitio y guarda las respuestas sin modificar en `data/raw/datatur/`.
+- Tarda ~40 minutos la primera vez.
+
+**Resultado:**
+- Durante las semanas de partidos, los turistas **no residentes** por cuarto disponible subieron ~37% más de lo normal en las sedes (p = 0.06); los residentes en México, ~7% (no significativo).
+- La ocupación hotelera subió 5–6 puntos en Guadalajara y Monterrey, donde subieron los precios de servicios, y no en CDMX, donde no subieron.
+
+Detalle y advertencias en [`docs/turistas.md`](docs/turistas.md).
+
+**Salidas:**
+- `output/tables/turistas_*.csv`
+- `output/figures/fig_turistas.png`
+
 ## Segunda fuente: PROFECO, "Quién es Quién en los Precios"
 
 | | |
@@ -217,15 +239,18 @@ code/
   07_robustez.py          pruebas de robustez de la estimación con el INPC → output/
   08_prueba_nacional.py   ¿subieron los complementarios en todo el país? (INPC y PROFECO) → output/
   09_figuras_reporte.py   figura compacta y tablas del reporte en LaTeX (rep_*.tex) → output/
+  10_datatur.py           descarga turistas en hoteles por ciudad y semana (DataTur) → data/
+  11_turistas.py          choque de turistas en las sedes y relación con los precios → output/
 data/
   raw/inpc_ciudad/        catálogo de series y un CSV.gz por ciudad (tal como lo entrega INEGI)
   raw/profeco/            CSV completos de PROFECO (no se suben; ver arriba cómo bajarlos)
+  raw/datatur/            respuestas del monitoreo hotelero de DataTur, sin modificar
   clean/                  inpc_ciudad_generico.parquet (todo), inpc_analisis.csv (selección)
                           y profeco_precios.parquet, profeco_tiendas.csv, profeco_productos.csv
 output/
   figures/  tables/
 docs/                     datos_y_pregunta.md (cómo encajan las dos bases), eda.md, robustez.md,
-                          profeco_eda.md, profeco.md, prueba_nacional.md
+                          profeco_eda.md, profeco.md, prueba_nacional.md, turistas.md
   reporte/                reporte.tex y reporte.pdf (el reporte de 5 páginas)
 ```
 
@@ -248,6 +273,8 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python code/06_profeco_estimacion.py # ~15 s; usa la tabla de volatilidad de 05b
 .venv/bin/python code/08_prueba_nacional.py    # ~3 s; usa el panel del INPC y el de PROFECO
 .venv/bin/python code/09_figuras_reporte.py    # figura y tablas del reporte (después de 04–07)
+.venv/bin/python code/10_datatur.py            # ~40 min la primera vez (servidor lento)
+.venv/bin/python code/11_turistas.py           # usa también el panel del INPC
 ```
 
 Las dos tablas del reporte (`output/tables/rep_tabla1_resultados.tex` y

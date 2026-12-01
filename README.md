@@ -238,7 +238,7 @@ code/
   06_profeco_estimacion.py DiD por tienda×producto, robustez y cercanía al estadio → output/
   07_robustez.py          pruebas de robustez de la estimación con el INPC → output/
   08_prueba_nacional.py   ¿subieron los complementarios en todo el país? (INPC y PROFECO) → output/
-  09_figuras_reporte.py   figura compacta y tablas del reporte en LaTeX (rep_*.tex) → output/
+  09_figuras_reporte.py   figuras compactas (INPC y PROFECO) y tablas del reporte en LaTeX → output/
   10_datatur.py           descarga turistas en hoteles por ciudad y semana (DataTur) → data/
   11_turistas.py          choque de turistas en las sedes y relación con los precios → output/
 data/

@@ -7,16 +7,20 @@ Así las cifras de las tablas del reporte salen directamente del código.
 
 Salidas:
   output/figures/rep_estudio_evento.png   estudio de evento del INPC en una fila
+  output/figures/rep_profeco.png          PROFECO: efecto por grupo y precios dentro de la cadena
   output/tables/rep_tabla1_resultados.tex  Tabla 1: efecto principal (INPC y PROFECO)
   output/tables/rep_tabla2_heterogeneidad.tex  Tabla 2: heterogeneidad
 
 Uso:  .venv/bin/python code/09_figuras_reporte.py
       (después de 04_estimacion.py, 05b_profeco_eda.py, 06_profeco_estimacion.py y 07_robustez.py)
 """
+import importlib
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import config as C  # noqa: E402
@@ -60,6 +64,48 @@ def fig_estudio_evento():
                      fontsize=7.5, color=TEXTO2, va="top", ha="right", rotation=90)
     fig.tight_layout(w_pad=1.2)
     fig.savefig(C.FIG / "rep_estudio_evento.png", dpi=250)
+    plt.close(fig)
+
+
+def fig_profeco():
+    """Izquierda: efecto por grupo de productos (06). Derecha: precio en sedes − resto del
+    país dentro de la misma cadena, producto y quincena (05b)."""
+    gr = (pd.read_csv(C.TAB / "profeco_did_por_grupo.csv").dropna(subset=["ic95_inf"])
+          .sort_values(["tipo", "beta"], ascending=[False, True]).reset_index(drop=True))
+    eda = importlib.import_module("05b_profeco_eda")
+    p, _ = eda.cargar()
+    _, _, dif = eda.precios_uniformes(p)
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.3), gridspec_kw={"width_ratios": [1.15, 1]})
+    for i, r in gr.iterrows():
+        color = GRIS if r.tipo == "Placebo" else NARANJA
+        a1.plot([r.ic95_inf, r.ic95_sup], [i, i], color=color, lw=1.5, alpha=0.45, solid_capstyle="round")
+        a1.scatter(r.beta, i, s=26, color=color, zorder=3, edgecolor="white", linewidth=0.6)
+    a1.axvline(0, color=GRIS, lw=0.8)
+    a1.set_yticks(np.arange(len(gr)))
+    a1.set_yticklabels(gr.grupo.str.replace("Especial: ", "Especial Mundial: "), fontsize=7.5)
+    corte = (gr.tipo == "Placebo").sum() - 0.5
+    a1.axhline(corte, color="#c3c2b7", lw=0.6, ls=":")
+    a1.text(1.0, corte - 0.4, "Placebo", transform=a1.get_yaxis_transform(), ha="right", va="top",
+            fontsize=7.5, color=TEXTO2, style="italic")
+    a1.text(1.0, len(gr) - 0.6, "Complementarios", transform=a1.get_yaxis_transform(), ha="right",
+            va="top", fontsize=7.5, color=TEXTO2, style="italic")
+    a1.set_xlabel("Efecto durante el Mundial (%, sedes − resto del país)", fontsize=8, color=TEXTO2)
+    a1.set_title("Efecto por grupo de productos (IC 95%)", loc="left", fontsize=9, color=TEXTO)
+
+    a2.hist(dif.clip(-15, 15), bins=np.arange(-15, 15.5, 1), color=NARANJA, edgecolor="white", linewidth=0.5)
+    a2.axvline(0, color=GRIS, lw=0.8)
+    a2.set_xlabel("Precio en sedes − resto del país (%)", fontsize=8, color=TEXTO2)
+    a2.set_ylabel("Cadena × producto × quincena", fontsize=8, color=TEXTO2)
+    a2.set_title("Misma cadena y producto: sedes vs. resto", loc="left", fontsize=9, color=TEXTO)
+    a2.text(0.98, 0.95, f"mediana {dif.median():+.1f}%\nmedia {dif.mean():+.1f}%", transform=a2.transAxes,
+            ha="right", va="top", fontsize=8, color=TEXTO)
+    for ax in (a1, a2):
+        estilo(ax)
+    a1.grid(axis="y", visible=False)
+    a1.grid(axis="x", color="#ecebe7", lw=0.8)
+    fig.tight_layout(w_pad=1.5)
+    fig.savefig(C.FIG / "rep_profeco.png", dpi=250)
     plt.close(fig)
 
 
@@ -165,6 +211,7 @@ def tabla2():
 
 def main():
     fig_estudio_evento()
+    fig_profeco()
     for nombre, contenido in [("rep_tabla1_resultados.tex", tabla1()),
                               ("rep_tabla2_heterogeneidad.tex", tabla2())]:
         encabezado = "% Generado por code/09_figuras_reporte.py; no editar a mano.\n"

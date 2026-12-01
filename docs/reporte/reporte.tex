@@ -210,13 +210,23 @@ el comprador, un visitante, compara poco. Los servicios cumplen las tres; los bi
 se resurten en días y su precio lo fija la cadena por región. La Tabla 2 confirma la predicción y
 la afina: el alza está en los servicios con capacidad fija (estacionamientos, asientos de autobús,
 centros nocturnos), no en restaurantes y fondas, que son muchos y fijan sus precios en menús que
-cambian poco. PROFECO muestra el mecanismo: dentro de la misma cadena, las sedes no son más caras.
+cambian poco. PROFECO confirma lo de los bienes y muestra el mecanismo (Figura 3): ningún grupo
+de productos de tienda sube más en las sedes, y dentro de la misma cadena y producto las sedes no
+son más caras que el resto del país.
 
 \begin{table}[H]
 \centering\footnotesize
 \caption{Heterogeneidad del efecto durante el Mundial (\%). IC 95\% de Conley y Taber; $p$ por permutación.}
 \input{../../output/tables/rep_tabla2_heterogeneidad.tex}
 \end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{rep_profeco.png}
+\caption{PROFECO, mismo producto en la misma tienda. Izquierda: efecto por grupo de productos
+(mayo contra 1Q jun--1Q jul 2026; IC 95\% de Conley y Taber). Derecha: precio en tiendas de las
+sedes menos el del resto del país, dentro de la misma cadena, producto y quincena (ene--may 2026);
+las barras de los extremos acumulan diferencias mayores a 15\%.}
+\end{figure}
 
 \seccion{(g) Conclusiones}
 Nuestra métrica dice que el Mundial sí movió precios, pero solo donde la teoría lo predice: los
@@ -233,12 +243,17 @@ tiendas en Guadalajara y Monterrey.
 
 \seccion{(h) Uso de IA y contribución de cada miembro}
 \textbf{Uso de IA.} Usamos Claude (Anthropic), a través de Claude Code, para ubicar las fuentes de
-datos (INEGI y PROFECO), escribir el código en Python de descarga, limpieza, estimación y
-gráficas, proponer el diseño de la estimación y de las pruebas de robustez, y redactar un primer
-borrador de este reporte. \completar{Describir cómo revisó y validó el equipo el código, los
-resultados y el texto.}
+datos (INEGI, PROFECO y DataTur), escribir el código en Python de descarga, limpieza, estimación,
+tablas y gráficas, proponer el diseño de la estimación y de las pruebas de robustez, y redactar
+un primer borrador de este reporte. El equipo dirigió y revisó el trabajo: cuestionó si los datos
+bastaban para detectar un efecto y cómo separar a turistas de residentes (de ahí la prueba nacional
+y un análisis con DataTur en el repositorio), verificó el cumplimiento de la consigna y revisó el
+borrador (de ahí la Figura 3). Las tablas se generan desde el código, lo que corrigió cinco cifras
+mal redondeadas.
 
-\textbf{Contribuciones.} Diego Méndez: \completar{completar}. André Herrera: \completar{completar}.
-Luis Victoria: \completar{completar}. \completar{Indicar si algún miembro acepta una deducción.}
+\textbf{Contribuciones.} Diego Méndez, André Herrera y Luis Victoria contribuimos por igual.
+Trabajamos juntos en todas las etapas (planteamiento, búsqueda de datos, estimación, revisión de
+resultados y redacción) desde una misma computadora; por eso el historial del repositorio aparece
+a nombre de una sola cuenta. Ningún miembro tiene deducción.
 
 \end{document}

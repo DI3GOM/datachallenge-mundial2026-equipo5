@@ -11,6 +11,7 @@ reproduce 04). Así las cifras de las tablas del reporte salen directamente del 
 Salidas:
   output/figures/rep_estudio_evento.png   estudio de evento del INPC en una fila
   output/figures/rep_profeco.png          PROFECO: efecto por grupo y precios dentro de la cadena
+  output/tables/rep_tabla0_significancia.tex  página 1: qué fue significativo y qué no
   output/tables/rep_tabla1_resultados.tex  Tabla 1: efecto principal (INPC y PROFECO)
   output/tables/rep_tabla2_heterogeneidad.tex  Tabla 2: heterogeneidad
   output/tables/rep_heterogeneidad_servicios.csv  los números de la Tabla 2 (servicios)
@@ -139,6 +140,22 @@ def fila(*celdas):
     return " & ".join(celdas) + r" \\"
 
 
+def p_txt(p):
+    """p con 2 decimales, en negritas si es menor a 0.05 (significativo al 5%).
+
+    Si 2 decimales lo redondean a 0.05 siendo menor, se usan 3 para no confundir."""
+    s = f"{p:.2f}"
+    if p < 0.05 and s == "0.05":
+        s = f"{p:.3f}"
+    return rf"\textbf{{{s}}}" if p < 0.05 else s
+
+
+def significativo(p, nota=""):
+    """Sí (p < 0.05), Casi (0.05 ≤ p < 0.10) o No."""
+    s = r"\textbf{Sí}" if p < 0.05 else "Casi" if p < 0.10 else "No"
+    return f"{s} {nota}" if nota else s
+
+
 def tabla1():
     """Efecto durante (β) y después (γ) del Mundial, INPC y PROFECO."""
     inpc = pd.read_csv(C.TAB / "tab_did_principal.csv")
@@ -148,15 +165,15 @@ def tabla1():
         d = inpc[inpc.especificacion == espec].set_index("coeficiente")
         b = d.loc[d.index.str.startswith("Durante")].iloc[0]
         g = d.loc[d.index.str.startswith("Después")].iloc[0]
-        return fila(etiqueta, num(b.beta), ic(b.ic95_inf, b.ic95_sup), f"{b.p_permutacion:.2f}",
-                    num(g.beta), f"{g.p_permutacion:.2f}")
+        return fila(etiqueta, num(b.beta), ic(b.ic95_inf, b.ic95_sup), p_txt(b.p_permutacion),
+                    num(g.beta), p_txt(g.p_permutacion))
 
     def prof_fila(conjunto, etiqueta):
         d = prof[prof.conjunto == conjunto]
         b = d[d.periodo.str.startswith("Durante")].iloc[0]
         g = d[d.periodo.str.startswith("Después")].iloc[0]
-        return fila(etiqueta, num(b.beta), ic(b.ic95_inf, b.ic95_sup), f"{b.p_permutacion:.2f}",
-                    num(g.beta), f"{g.p_permutacion:.2f}")
+        return fila(etiqueta, num(b.beta), ic(b.ic95_inf, b.ic95_sup), p_txt(b.p_permutacion),
+                    num(g.beta), p_txt(g.p_permutacion))
 
     lineas = [
         r"\begin{tabular}{@{}lrcrrr@{}}",
@@ -230,8 +247,8 @@ def tabla2():
     n_cerca = int(cerca.filter(like="tiendas_cerca_").sum())
 
     def fila_het(r):
-        return fila(r.grupo, num(r.beta_larga), ic(r.inf_larga, r.sup_larga), f"{r.p_larga:.2f}",
-                    num(r.beta_corta), f"{r.p_corta:.2f}")
+        return fila(r.grupo, num(r.beta_larga), ic(r.inf_larga, r.sup_larga), p_txt(r.p_larga),
+                    num(r.beta_corta), p_txt(r.p_corta))
 
     def bloque(titulo):
         return r"\multicolumn{6}{@{}l}{\emph{" + titulo + r"}} \\"
@@ -252,7 +269,61 @@ def tabla2():
         *[fila_het(r) for _, r in sedes.iterrows()],
         bloque("PROFECO, bebidas y botanas: tiendas a 5 km o menos del estadio o Fan Fest, menos el resto"),
         fila(f"Cerca menos lejos, dentro de las sedes ({n_cerca} tiendas cerca)", num(cerca.efecto_cerca_menos_lejos),
-             "--", f"{cerca.p_permutacion:.2f}", "", ""),
+             "--", p_txt(cerca.p_permutacion), "", ""),
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
+    return "\n".join(lineas) + "\n"
+
+
+def tabla0():
+    """Página 1: qué resultados son significativos al 5% y cuáles no.
+
+    Lee los CSV de 04, 06, 07, 08 y la tabla de heterogeneidad que escribe tabla2(); por eso
+    main() la escribe al final."""
+    inpc = pd.read_csv(C.TAB / "tab_did_principal.csv")
+    dur = inpc[inpc.coeficiente.str.startswith("Durante")].set_index("especificacion")
+    rob = pd.read_csv(C.TAB / "tab_robustez.csv").set_index(["prueba", "grupo"])
+    het = pd.read_csv(C.TAB / "rep_heterogeneidad_servicios.csv").set_index("grupo")
+    prof = pd.read_csv(C.TAB / "profeco_did_principal.csv")
+    beb = prof[(prof.conjunto == "Bebidas, botanas y comida") & prof.periodo.str.startswith("Durante")].iloc[0]
+    licores = pd.read_csv(C.TAB / "nacional_profeco.csv").set_index("conjunto").loc["Vinos y licores"]
+    triple = "Triple diferencia vs. 2020–2025 (base larga)"
+    corta = "Base corta: mar–may 2026"
+
+    def f(etiqueta, beta, inf, sup, p, nota=""):
+        return fila(etiqueta, num(beta), ic(inf, sup) if pd.notna(inf) else "--", p_txt(p),
+                    significativo(p, nota))
+
+    def de(r):  # fila de tab_did_principal o tab_robustez
+        return r.beta, r.ic95_inf, r.ic95_sup, r.p_permutacion
+
+    def larga(sede):
+        r = het.loc[sede]
+        return r.beta_larga, r.inf_larga, r.sup_larga, r.p_larga
+
+    def bloque(titulo):
+        return r"\multicolumn{5}{@{}l}{\emph{" + titulo + r"}} \\"
+
+    lineas = [
+        r"\begin{tabular}{@{}lrcrl@{}}",
+        r"\toprule",
+        r"Resultado & Efecto (\%) & IC 95\% & $p$ & ¿Significativo? \\",
+        r"\midrule",
+        bloque("Servicios (INPC): comida fuera de casa y transporte"),
+        f("Contra ene 2025--may 2026 (principal)", *de(dur.loc["Servicios"])),
+        f("Descontando el verano de las sedes (triple diferencia)", *de(rob.loc[(triple, "Servicios")])),
+        f("Solo el salto durante los partidos (contra mar--may 2026)", *de(rob.loc[(corta, "Servicios")])),
+        f(r"\quad Lo mismo, sin avión", *de(rob.loc[(corta, "Servicios sin transporte aéreo")])),
+        f("Guadalajara, sin avión (contra ene 2025--may 2026)", *larga("Guadalajara")),
+        f("Monterrey, sin avión (contra ene 2025--may 2026)", *larga("Monterrey")),
+        f("CDMX, sin avión (contra ene 2025--may 2026)", *larga("CDMX")),
+        bloque("Bienes y placebos"),
+        f("Bienes comerciables (INPC)", *de(dur.loc["Bienes comerciables"])),
+        f("Bebidas, botanas y comida (PROFECO)", beb.beta, beb.ic95_inf, beb.ic95_sup, beb.p_permutacion),
+        f("Placebo: productos ajenos al futbol (INPC)", *de(dur.loc["Placebo"]), nota="(se esperaba)"),
+        f("Licores en todo el país (PROFECO, 2026 contra 2025)", licores.dif_vs_placebo, np.nan, np.nan,
+          licores.p_permutacion, nota="(bajaron)"),
         r"\bottomrule",
         r"\end{tabular}",
     ]
@@ -263,7 +334,8 @@ def main():
     fig_estudio_evento()
     fig_profeco()
     for nombre, contenido in [("rep_tabla1_resultados.tex", tabla1()),
-                              ("rep_tabla2_heterogeneidad.tex", tabla2())]:
+                              ("rep_tabla2_heterogeneidad.tex", tabla2()),
+                              ("rep_tabla0_significancia.tex", tabla0())]:  # después de tabla2
         encabezado = "% Generado por code/09_figuras_reporte.py; no editar a mano.\n"
         (C.TAB / nombre).write_text(encabezado + contenido, encoding="utf-8")
         print(f"Escrito output/tables/{nombre}")

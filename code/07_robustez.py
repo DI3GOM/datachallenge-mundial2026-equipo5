@@ -197,8 +197,10 @@ def fig_robustez(tab):
             ax.plot([r.ic95_inf, r.ic95_sup], [yi, yi], color=color, lw=1.6, alpha=0.45,
                     solid_capstyle="round")
             ax.scatter(r.beta, yi, s=34, color=color, zorder=3, edgecolor="white", linewidth=0.8)
+            sig = r.p_permutacion < 0.05  # significativo al 5%: en negritas
             ax.text(r.ic95_sup + 0.15, yi, f"p={r.p_permutacion:.2f}", va="center",
-                    fontsize=8.5, color=est.TEXTO2)
+                    fontsize=8.5, color=est.TEXTO if sig else est.TEXTO2,
+                    fontweight="bold" if sig else "normal")
         ax.axhspan(y[0] - 0.5, y[0] + 0.5, color=est.FRANJA, lw=0, zorder=0)
         # Separadores entre bloques: diseño, grupo de control, placebos, triple diferencia.
         for i, prueba in enumerate(pruebas[1:], start=1):

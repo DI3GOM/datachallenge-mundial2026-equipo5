@@ -148,6 +148,50 @@ Cuando estimamos el efecto de una sola sede, por ejemplo solo Guadalajara, solo 
 
 También calculamos un *wild cluster bootstrap* (WCR-t, 9,999 repeticiones). Con pocas ciudades tratadas suele ser conservador: en servicios da p = 0.14. Está en `tab_did_principal.csv`, columna `p_wild_bootstrap`.
 
+### 5.6 ¿Qué fue significativo y qué no?
+
+Usamos tres etiquetas, como en la tabla de la página 1 del reporte:
+- **Sí:** p < 0.05.
+- **Casi:** p entre 0.05 y 0.10.
+- **No:** p de 0.10 o más.
+
+En las tablas y en la Figura 2 del reporte, los p menores a 0.05 van en negritas. Todos los p de abajo son de la permutación (o de la prueba nacional). **No** contamos los p del error estándar usual, que con 3 sedes no son confiables (sección 5.1).
+
+**Significativos al 5% (todos los de todo el análisis):**
+
+| Resultado | Efecto | p |
+|---|---|---|
+| Servicios, triple diferencia con base larga | +2.78% | 0.035 |
+| Servicios sin avión, triple diferencia con base larga | +1.49% | 0.048 |
+| Servicios sin avión, control con las 26 ciudades menos ruidosas | +1.31% | 0.042 |
+| Guadalajara, servicios sin avión, base larga | +1.95% | 0.038 |
+| Licores en todo el país (PROFECO, 2026 contra 2025, prueba nacional) | −3.73% | 0.013 |
+
+**Casi significativos (p entre 0.05 y 0.10):**
+- Servicios, principal: +1.80% (p 0.097).
+- Servicios sin avión, principal: +1.10% (p 0.061).
+- Servicios con tendencia lineal: +1.85% (p 0.051).
+- Monterrey, servicios sin avión: +1.62% (p 0.094).
+- Estacionamiento después del torneo (γ): +4.76% (p 0.072).
+- "Mundial falso" de 2025 en servicios, base larga: −1.87% (p 0.088). Este es un placebo: que salga casi significativo muestra que en verano las sedes se quedan atrás, y por eso hacemos la triple diferencia.
+- Turistas no residentes por cuarto, DataTur: +37% (p 0.065).
+- Otras variantes de servicios sin avión: incluir la final (p 0.075) y quitar las ciudades vecinas (p 0.072).
+- Complementarios con tendencia lineal (p 0.059).
+- Monterrey en PROFECO (p 0.09).
+- Una quincena suelta en cada estudio de evento, INPC y PROFECO (p 0.086 y 0.092).
+
+**No significativos:** todo lo demás. Esto incluye:
+- todo lo que compara contra marzo–mayo de 2026 (base corta), en servicios, por producto y por sede;
+- todos los bienes, en el INPC y en PROFECO, en todas las variantes;
+- los placebos de producto;
+- cada servicio por separado;
+- las tiendas cerca del estadio.
+
+**Cuidado con las muchas pruebas.** Hicimos decenas de pruebas. Con p < 0.05, más o menos 1 de cada 20 pruebas sale "significativa" por pura casualidad aunque no haya efecto. Por eso no basamos la conclusión en un solo número, sino en el patrón:
+- los servicios suben contra la base larga;
+- ese aumento viene de marzo;
+- los bienes y los placebos no se mueven.
+
 ## 6. El estudio de evento (Figura 1)
 
 En lugar de un solo β, calculamos la misma resta quincena por quincena:
@@ -303,6 +347,7 @@ En bienes podemos descartar alzas de más de ~0.8%. En servicios, solo veríamos
 
 | Elemento | Qué es cada cosa |
 |---|---|
+| **Tabla de la página 1** | Los resultados principales con su efecto, IC 95%, p y si son significativos (Sí / Casi / No; sección 5.6) |
 | **Figura 1** | Cada punto: diferencia sede − control en esa quincena, relativa a la 2Q de mayo de 2026. Banda: IC 95%. Franja gris: quincenas con partidos. Línea punteada: promedio de la base. Línea negra corta: promedio durante los partidos. Abajo, la cuenta de β |
 | **Tabla 1** | β (durante) y γ (después), con IC y p, para cada grupo. INPC: base larga, 52 ciudades de control, γ de la 2Q jul a la 2Q oct. PROFECO: base mayo, 29 ciudades de control, γ solo en la 2Q jul |
 | **Figura 2** | Cada fila es una prueba de robustez (sección 8). Punto: β; línea: IC 95%; número: p. Fila sombreada: la estimación principal |
@@ -324,6 +369,6 @@ En bienes podemos descartar alzas de más de ~0.8%. En servicios, solo veríamos
 | Mediana 0.0%, 21%, 62% y 31% | `profeco_eda_precios_uniformes.csv` | `05b_profeco_eda.py` |
 | Prueba nacional | `nacional_inpc_grupos.csv` | `08_prueba_nacional.py` |
 | Ocupación hotelera por sede | `turistas_vs_precios.csv` | `11_turistas.py` |
-| Tablas 1 y 2 del reporte (en LaTeX) | `rep_tabla1_resultados.tex`, `rep_tabla2_heterogeneidad.tex` | `09_figuras_reporte.py` |
+| Tabla de significancia de la página 1 y Tablas 1 y 2 del reporte (en LaTeX) | `rep_tabla0_significancia.tex`, `rep_tabla1_resultados.tex`, `rep_tabla2_heterogeneidad.tex` | `09_figuras_reporte.py` |
 
 Para regenerar todo desde cero, sigue los pasos del [`README`](../README.md).

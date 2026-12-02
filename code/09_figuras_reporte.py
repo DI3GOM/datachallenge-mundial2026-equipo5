@@ -1,15 +1,19 @@
 """Paso 9. Figuras y tablas del reporte (docs/reporte/reporte.tex, máximo 5 páginas).
 
-No vuelve a estimar nada: lee las tablas que ya generaron los scripts 04 a 07 y escribe
-  - una versión compacta del estudio de evento, y
+Lee las tablas que ya generaron los scripts 04 a 07 y escribe
+  - una versión compacta del estudio de evento, con la cuenta de β en cada panel,
+  - la figura de PROFECO, y
   - las dos tablas del reporte en LaTeX, que reporte.tex incluye con \\input.
-Así las cifras de las tablas del reporte salen directamente del código.
+Solo la Tabla 2 recalcula algo: los efectos de los servicios con la base corta y por sede,
+con las mismas funciones de 04_estimacion.py y 07_robustez.py (y comprueba que la base larga
+reproduce 04). Así las cifras de las tablas del reporte salen directamente del código.
 
 Salidas:
   output/figures/rep_estudio_evento.png   estudio de evento del INPC en una fila
   output/figures/rep_profeco.png          PROFECO: efecto por grupo y precios dentro de la cadena
   output/tables/rep_tabla1_resultados.tex  Tabla 1: efecto principal (INPC y PROFECO)
   output/tables/rep_tabla2_heterogeneidad.tex  Tabla 2: heterogeneidad
+  output/tables/rep_heterogeneidad_servicios.csv  los números de la Tabla 2 (servicios)
 
 Uso:  .venv/bin/python code/09_figuras_reporte.py
       (después de 04_estimacion.py, 05b_profeco_eda.py, 06_profeco_estimacion.py y 07_robustez.py)
@@ -46,7 +50,7 @@ def fig_estudio_evento():
     paneles = [("Servicios", "Servicios: comida fuera de casa\ny transporte", AZUL),
                ("Bienes comerciables", "Bienes comerciables: bebidas,\nbotanas, TV y artículos deportivos", NARANJA),
                ("Placebo", "Placebo: genéricos sin relación\ncon el futbol", GRIS)]
-    fig, axes = plt.subplots(1, 3, figsize=(10, 3.1), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(8.8, 2.9), sharey=True)
     for ax, (grupo, titulo, color) in zip(axes, paneles):
         e = ev[ev.grupo == grupo].sort_values("k")
         ax.axvspan(pd.Timestamp("2026-06-01"), pd.Timestamp("2026-07-15"), color=FRANJA, lw=0)
@@ -54,6 +58,16 @@ def fig_estudio_evento():
         ax.fill_between(e.fecha, e.ic95_inf, e.ic95_sup, color=color, alpha=0.16, lw=0)
         ax.plot(e.fecha, e.beta, color=color, lw=1.3)
         ax.scatter(e.fecha, e.beta, s=9, color=color, zorder=3, edgecolor="white", linewidth=0.4)
+        # β = promedio durante los partidos − promedio de la base (ene 2025–may 2026).
+        base = e[(e.fecha >= "2025-01-01") & (e.fecha < "2026-06-01")]
+        dur = e[(e.fecha >= "2026-06-01") & (e.fecha < "2026-07-15")]
+        ax.hlines(base.beta.mean(), base.fecha.min(), base.fecha.max(), color=TEXTO, lw=1, ls="--")
+        ax.hlines(dur.beta.mean(), dur.fecha.min(), dur.fecha.max(), color=TEXTO, lw=1.6)
+        def f(x):  # signo menos tipográfico; paréntesis solo si el número es negativo
+            return f"({x:.2f})".replace("-", "−") if x < 0 else f"{x:.2f}"
+        ax.text(0.02, 0.04, f"β = {f(dur.beta.mean())} − {f(base.beta.mean())} = "
+                f"{f(dur.beta.mean() - base.beta.mean()).strip('()')}", transform=ax.transAxes,
+                fontsize=7.5, color=TEXTO)
         ax.set_title(titulo, loc="left", fontsize=9, color=TEXTO)
         ticks = pd.to_datetime(["2025-01-01", "2025-07-01", "2026-01-01", "2026-07-01"])
         ax.set_xticks(ticks)
@@ -77,28 +91,28 @@ def fig_profeco():
     p, _ = eda.cargar()
     _, _, dif = eda.precios_uniformes(p)
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.3), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 2.9), gridspec_kw={"width_ratios": [1.15, 1]})
     for i, r in gr.iterrows():
         color = GRIS if r.tipo == "Placebo" else NARANJA
         a1.plot([r.ic95_inf, r.ic95_sup], [i, i], color=color, lw=1.5, alpha=0.45, solid_capstyle="round")
         a1.scatter(r.beta, i, s=26, color=color, zorder=3, edgecolor="white", linewidth=0.6)
     a1.axvline(0, color=GRIS, lw=0.8)
     a1.set_yticks(np.arange(len(gr)))
-    a1.set_yticklabels(gr.grupo.str.replace("Especial: ", "Especial Mundial: "), fontsize=7.5)
+    a1.set_yticklabels(gr.grupo.str.replace("Especial: ", "Especial Mundial: "), fontsize=8)
     corte = (gr.tipo == "Placebo").sum() - 0.5
     a1.axhline(corte, color="#c3c2b7", lw=0.6, ls=":")
     a1.text(1.0, corte - 0.4, "Placebo", transform=a1.get_yaxis_transform(), ha="right", va="top",
             fontsize=7.5, color=TEXTO2, style="italic")
     a1.text(1.0, len(gr) - 0.6, "Complementarios", transform=a1.get_yaxis_transform(), ha="right",
             va="top", fontsize=7.5, color=TEXTO2, style="italic")
-    a1.set_xlabel("Efecto durante el Mundial (%, sedes − resto del país)", fontsize=8, color=TEXTO2)
+    a1.set_xlabel("Efecto durante el Mundial (%)", fontsize=8.5, color=TEXTO2)
     a1.set_title("Efecto por grupo de productos (IC 95%)", loc="left", fontsize=9, color=TEXTO)
 
-    a2.hist(dif.clip(-15, 15), bins=np.arange(-15, 15.5, 1), color=NARANJA, edgecolor="white", linewidth=0.5)
+    a2.hist(dif.clip(-15, 15), bins=np.arange(-15.5, 16, 1), color=NARANJA, edgecolor="white", linewidth=0.5)
     a2.axvline(0, color=GRIS, lw=0.8)
-    a2.set_xlabel("Precio en sedes − resto del país (%)", fontsize=8, color=TEXTO2)
-    a2.set_ylabel("Cadena × producto × quincena", fontsize=8, color=TEXTO2)
-    a2.set_title("Misma cadena y producto: sedes vs. resto", loc="left", fontsize=9, color=TEXTO)
+    a2.set_xlabel("Precio en sedes − resto del país (%)", fontsize=8.5, color=TEXTO2)
+    a2.set_ylabel("Número de casos", fontsize=8.5, color=TEXTO2)
+    a2.set_title("Misma cadena y producto", loc="left", fontsize=9, color=TEXTO)
     a2.text(0.98, 0.95, f"mediana {dif.median():+.1f}%\nmedia {dif.mean():+.1f}%", transform=a2.transAxes,
             ha="right", va="top", fontsize=8, color=TEXTO)
     for ax in (a1, a2):
@@ -165,43 +179,80 @@ def tabla1():
     return "\n".join(lineas) + "\n"
 
 
-def tabla2():
-    """Heterogeneidad: tipo de producto, servicios por genérico, sede, cercanía y mecanismo."""
-    inpc = pd.read_csv(C.TAB / "tab_did_principal.csv")
-    rob = pd.read_csv(C.TAB / "tab_robustez.csv")
+def heterogeneidad_inpc():
+    """Servicios: sin avión, por producto y por sede, contra la base larga y la corta.
+
+    Base larga = ene 2025–may 2026 (la principal); base corta = mar–may 2026. Usa las mismas
+    funciones que 04_estimacion.py y 07_robustez.py. Por sede hay una sola ciudad tratada,
+    así que el p compara a la sede con cada una de las 53 ciudades (inferir_una_sede).
+    """
+    est = importlib.import_module("04_estimacion")
+    rob = importlib.import_module("07_robustez")
+    y = rob.cargar()
+    ciudades = sorted(y.index.get_level_values("ciudad").unique())
+    perm = est.Permutaciones(ciudades)
+    sin_avion = [g for g in est.GRUPOS["Servicios"] if g != rob.AEREO]
+    filas = []
+    for bloque, nombre, codigos, sede in (
+            [("sin_avion", "Los 7 sin transporte aéreo", sin_avion, None)]
+            + [("producto", NOMBRES_SERVICIOS[c], [c], None) for c in NOMBRES_SERVICIOS]
+            + [("sede", corto, sin_avion, ciudad) for ciudad, corto in C.SEDES.items()]):
+        fila_ = {"bloque": bloque, "grupo": nombre}
+        for base, periodo in [("larga", rob.ANTES), ("corta", rob.BASE_CORTA)]:
+            d = rob.delta(y, codigos, periodo, rob.T_MUNDIAL, ciudades)
+            if sede is None:
+                b, p_, inf, sup, _ = perm.inferir(d)
+            else:
+                b, p_, inf, sup = perm.inferir_una_sede(d, sede)
+            fila_ |= {f"beta_{base}": float(b), f"p_{base}": float(p_),
+                      f"inf_{base}": float(inf), f"sup_{base}": float(sup)}
+        filas.append(fila_)
+    tab = pd.DataFrame(filas)
+    # Comprobación: la base larga reproduce las estimaciones de 04_estimacion.py.
     gen = pd.read_csv(C.TAB / "tab_did_por_generico.csv", dtype={"generico_cod": str})
+    g = gen[gen.coeficiente == "beta_durante"].set_index("generico")
+    for _, r in tab[tab.bloque == "producto"].iterrows():
+        assert abs(g.loc[r.grupo, "beta"] - r.beta_larga) < 1e-4, r.grupo
+    tab.round(6).to_csv(C.TAB / "rep_heterogeneidad_servicios.csv", index=False)
+    return tab
+
+
+NOMBRES_SERVICIOS = {"227": "Transporte aéreo", "219": "Estacionamiento", "222": "Autobús foráneo",
+                     "246": "Servicios recreativos y centros nocturnos", "266": "Pizzas",
+                     "265": "Loncherías, fondas y taquerías", "268": "Restaurantes", "225": "Taxi"}
+
+
+def tabla2():
+    """Heterogeneidad: servicios sin avión, por producto y por sede (dos bases), y cercanía."""
+    het = heterogeneidad_inpc()
     dist = pd.read_csv(C.TAB / "profeco_heterogeneidad_distancia.csv")
-
-    def con_ic(r, dimension, etiqueta, efecto="beta", p="p_permutacion"):
-        return fila(dimension, etiqueta, num(r[efecto]), ic(r.ic95_inf, r.ic95_sup), f"{r[p]:.2f}")
-
-    principal = rob[rob.prueba.str.startswith("Principal")].set_index("grupo")
-    durante = inpc[inpc.coeficiente.str.startswith("Durante")].set_index("especificacion")
-    g = gen[gen.coeficiente == "beta_durante"].set_index("generico_cod")
-    # Los 8 servicios del grupo, de mayor a menor efecto (incluido el avión, que es muy ruidoso).
-    nombres = {"227": "Transporte aéreo", "219": "Estacionamiento", "222": "Autobús foráneo",
-               "246": "Servicios recreativos y centros nocturnos", "266": "Pizzas",
-               "265": "Loncherías, fondas y taquerías", "268": "Restaurantes", "225": "Taxi"}
-    servicios = sorted(nombres.items(), key=lambda kv: -g.loc[kv[0], "beta"])
-    sedes = [("Solo Guadalajara", "Guadalajara"), ("Solo Monterrey", "Monterrey"), ("Solo CDMX", "CDMX")]
     cerca = dist[(dist.conjunto == "Bebidas, botanas y comida") & (dist.cerca_de == "Estadio o Fan Fest")].iloc[0]
+    n_cerca = int(cerca.filter(like="tiendas_cerca_").sum())
 
+    def fila_het(r):
+        return fila(r.grupo, num(r.beta_larga), ic(r.inf_larga, r.sup_larga), f"{r.p_larga:.2f}",
+                    num(r.beta_corta), f"{r.p_corta:.2f}")
+
+    def bloque(titulo):
+        return r"\multicolumn{6}{@{}l}{\emph{" + titulo + r"}} \\"
+
+    productos = het[het.bloque == "producto"].sort_values("beta_larga", ascending=False)
+    sedes = het[het.bloque == "sede"].sort_values("beta_larga", ascending=False)
     lineas = [
-        r"\begin{tabular}{@{}llrcr@{}}",
+        r"\begin{tabular}{@{}lrcrrr@{}}",
         r"\toprule",
-        r"Dimensión & Grupo & Efecto & IC 95\% & $p$ \\",
+        r"& \multicolumn{3}{c}{Contra ene 2025--may 2026 (principal)} & \multicolumn{2}{c}{Contra mar--may 2026} \\",
+        r"\cmidrule(lr){2-4}\cmidrule(l){5-6}",
+        r"Grupo & Efecto & IC 95\% & $p$ & Efecto & $p$ \\",
         r"\midrule",
-        # Servicios y bienes comerciables completos ya están en la Tabla 1.
-        con_ic(principal.loc["Servicios sin transporte aéreo"], "Servicios (INPC)", "Sin transporte aéreo"),
-    ]
-    for i, (cod, nombre) in enumerate(servicios):
-        lineas.append(con_ic(g.loc[cod], "Servicios por producto (INPC)" if i == 0 else "", nombre))
-    for i, (espec, nombre) in enumerate(sedes):
-        lineas.append(con_ic(durante.loc[espec], "Sede (INPC, complementarios)" if i == 0 else "", nombre))
-    lineas += [
-        fila("Cercanía (PROFECO, bienes)", r"A $\le$5 km del estadio o Fan Fest, menos el resto",
-             num(cerca.efecto_cerca_menos_lejos), "", f"{cerca.p_permutacion:.2f}"),
-        # El mecanismo (precio sede − resto dentro de la cadena) está en la Figura 3.
+        bloque("INPC, servicios: los 7 sin transporte aéreo y cada uno por separado"),
+        fila_het(het[het.bloque == "sin_avion"].iloc[0]),
+        *[fila_het(r) for _, r in productos.iterrows()],
+        bloque("INPC, servicios sin transporte aéreo, cada sede contra las 52 ciudades"),
+        *[fila_het(r) for _, r in sedes.iterrows()],
+        bloque("PROFECO, bebidas y botanas: tiendas a 5 km o menos del estadio o Fan Fest, menos el resto"),
+        fila(f"Cerca menos lejos, dentro de las sedes ({n_cerca} tiendas cerca)", num(cerca.efecto_cerca_menos_lejos),
+             "--", f"{cerca.p_permutacion:.2f}", "", ""),
         r"\bottomrule",
         r"\end{tabular}",
     ]

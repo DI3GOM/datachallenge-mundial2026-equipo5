@@ -23,9 +23,9 @@ intervalo de Conley–Taber con tripletas de control. Cada prueba cambia una sol
   7. Placebo: el mismo diseño, pero con un "Mundial" falso en 2025 (con base larga y
      con base mar–may).
   8. Triple diferencia: el cambio de 2026 menos el mismo cambio promedio de años
-     anteriores, para quitar la estacionalidad propia de las sedes. Con base larga
-     (ene del año anterior–may, vs. 2020–2025) también quita su tendencia; con base
-     mar–may se compara contra 2019–2025.
+     anteriores (2020–2025), para quitar la estacionalidad propia de las sedes. Con base
+     larga (ene del año anterior–may) también quita su tendencia. Las dos versiones usan
+     los mismos años de comparación.
 
 Salidas:
   output/tables/tab_robustez.csv
@@ -52,7 +52,9 @@ T_FINAL = t(2026, 7, 2)
 ANTES = list(range(t(*C.INICIO_VENTANA), t(2026, 5, 2) + 1))   # 1Q ene 2025 – 2Q may 2026
 BASE_CORTA = list(range(t(2026, 3, 1), t(2026, 5, 2) + 1))      # mar–may 2026
 MAYO = [t(2026, 5, 1), t(2026, 5, 2)]
-ANIOS_PREVIOS = range(2019, 2026)  # 2018 queda fuera: 9 ciudades entran hasta la 2Q jul 2018
+# Años de comparación de la triple diferencia, iguales para las dos bases. 2019 queda fuera
+# porque su base larga empezaría en ene 2018, y 9 ciudades entran al INPC hasta la 2Q jul 2018.
+ANIOS_PREVIOS = range(2020, 2026)
 
 AEREO = "227"
 GRUPOS = {
@@ -127,7 +129,7 @@ def especificaciones(y):
     y_tend = quitar_tendencia(y, ANTES)
     durante_25 = [t(2025, 6, 1), t(2025, 6, 2), t(2025, 7, 1)]
     return [
-        ("Principal: ene 2025–may 2026 → 1Q jun–1Q jul 2026", todas,
+        ("Principal: base ene 2025–may 2026", todas,
          lambda g, c: delta(y, g, ANTES, T_MUNDIAL, c)),
         ("Base corta: mar–may 2026", todas,
          lambda g, c: delta(y, g, BASE_CORTA, T_MUNDIAL, c)),
@@ -139,15 +141,15 @@ def especificaciones(y):
          lambda g, c: delta(y_tend, g, ANTES, T_MUNDIAL, c)),
         ("Control sin vecinas ni frontera norte", sin_vecinas,
          lambda g, c: delta(y, g, ANTES, T_MUNDIAL, c)),
-        ("Control: 26 ciudades con series menos ruidosas", poco_ruido,
+        ("Control: 26 ciudades menos ruidosas", poco_ruido,
          lambda g, c: delta(y, g, ANTES, T_MUNDIAL, c)),
         ("Placebo: Mundial falso en 2025 (base larga)", todas,
          lambda g, c: delta(y, g, base_larga(2025), durante_25, c)),
         ("Placebo: Mundial falso en 2025 (base mar–may)", todas,
          lambda g, c: delta(y, g, base_corta(2025), durante_25, c)),
         ("Triple diferencia vs. 2020–2025 (base larga)", todas,
-         lambda g, c: delta_triple(y, g, c, base_larga, range(2020, 2026))),
-        ("Triple diferencia vs. 2019–2025 (base mar–may)", todas,
+         lambda g, c: delta_triple(y, g, c, base_larga, ANIOS_PREVIOS)),
+        ("Triple diferencia vs. 2020–2025 (base mar–may)", todas,
          lambda g, c: delta_triple(y, g, c, base_corta, ANIOS_PREVIOS)),
     ]
 
@@ -175,17 +177,21 @@ def verificar_principal(tab):
         assert abs(ref[g] - mia[g]) < 1e-3, f"{g}: {mia[g]} ≠ {ref[g]} de 04_estimacion.py"
 
 
+# Mismos colores que el estudio de evento del reporte (09_figuras_reporte.py).
+COLORES = {"Servicios": est.AZUL, "Bienes comerciables": "#eb6834", "Placebo": est.GRIS}
+
+
 def fig_robustez(tab):
     paneles = ["Servicios", "Bienes comerciables", "Placebo"]
     titulos = {"Servicios": "Servicios\n(comida y transporte)",
                "Bienes comerciables": "Bienes comerciables\n(bebidas, botanas, TV)",
                "Placebo": "Placebo\n(ajenos al futbol)"}
     pruebas = list(dict.fromkeys(tab.prueba))
-    fig, axes = plt.subplots(1, 3, figsize=(9.6, 4.4), sharey=True, sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(8.2, 3.5), sharey=True, sharex=True)
     y = np.arange(len(pruebas))[::-1]
     for ax, grupo in zip(axes, paneles):
         d = tab[tab.grupo == grupo].set_index("prueba").loc[pruebas]
-        color = est.GRIS if grupo == "Placebo" else est.AZUL
+        color = COLORES[grupo]
         ax.axvline(0, color=est.GRIS, lw=0.8)
         for yi, (_, r) in zip(y, d.iterrows()):
             ax.plot([r.ic95_inf, r.ic95_sup], [yi, yi], color=color, lw=1.6, alpha=0.45,
@@ -196,8 +202,9 @@ def fig_robustez(tab):
         ax.axhspan(y[0] - 0.5, y[0] + 0.5, color=est.FRANJA, lw=0, zorder=0)
         # Separadores entre bloques: diseño, grupo de control, placebos, triple diferencia.
         for i, prueba in enumerate(pruebas[1:], start=1):
-            if prueba.startswith(("Control sin", "Placebo: Mundial falso en 2025 (base larga)",
-                                  "Triple diferencia vs. 2020")):
+            if prueba in ("Control sin vecinas ni frontera norte",
+                          "Placebo: Mundial falso en 2025 (base larga)",
+                          "Triple diferencia vs. 2020–2025 (base larga)"):
                 ax.axhline(y[i] + 0.5, color="#c3c2b7", lw=0.6, ls=":")
         ax.set_title(titulos[grupo], loc="left", fontsize=10, color=est.TEXTO)
         est.estilo(ax)
@@ -217,7 +224,7 @@ def main():
     y = cargar()
     tab = robustez(y)
     verificar_principal(tab)
-    tab.round(4).to_csv(C.TAB / "tab_robustez.csv", index=False)
+    tab.round(6).to_csv(C.TAB / "tab_robustez.csv", index=False)
     print(tab.pivot(index="prueba", columns="grupo", values="beta")
           .reindex(list(dict.fromkeys(tab.prueba)))[list(GRUPOS)].round(2).to_string())
     print()

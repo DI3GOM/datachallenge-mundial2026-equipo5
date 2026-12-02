@@ -1,6 +1,6 @@
 # Cómo los datos responden la pregunta
 
-Este documento conecta la pregunta del proyecto con las dos bases que usamos: el INPC por ciudad (INEGI) y los precios por tienda de PROFECO. Explica qué aporta cada una, qué amenaza resuelve y qué deja sin responder. Los detalles están en:
+Este documento conecta la pregunta del proyecto con las dos bases que usamos: el INPC por ciudad (INEGI) y los precios por tienda de PROFECO. Explica qué aporta cada una, qué amenaza resuelve y qué deja sin responder. La regresión y la inferencia, paso a paso, están en [`metodologia.md`](metodologia.md). Los detalles están en:
 - [`eda.md`](eda.md) y [`robustez.md`](robustez.md) para el INPC;
 - [`profeco_eda.md`](profeco_eda.md) y [`profeco.md`](profeco.md) para PROFECO.
 
@@ -41,7 +41,7 @@ Para que eso funcione, los datos tienen que permitir comprobar cinco cosas:
 
 ## 3. Qué aprendimos de cada base
 
-**INPC: los servicios suben y los bienes no.**
+**INPC: los servicios de las sedes terminaron más caros, pero el alza empezó antes del torneo; los bienes no subieron.**
 
 | Grupo | β durante el Mundial | IC 95% | p |
 |---|---|---|---|
@@ -51,7 +51,8 @@ Para que eso funcione, los datos tienen que permitir comprobar cinco cosas:
 
 - **Historia larga:** el análisis exploratorio mostró que, en los 8 años previos, los servicios de las sedes *siempre* se quedan atrás en junio–julio (en promedio −0.7 puntos). En 2026 fue el único año en que subieron.
 - **Triple diferencia:** compara 2026 contra lo que pasa normalmente en esos meses. Da **+2.8% (IC 0.2 a 5.3; p = 0.03)**, con el placebo en cero.
-- **Cautela:** casi la mitad del 1.8% viene del transporte aéreo, que es muy volátil (sin él, 1.1%, p = 0.06). Además, el tamaño depende del periodo de comparación. Los servicios de las sedes estuvieron abajo de abril de 2025 a febrero de 2026 y volvieron a su nivel en marzo de 2026, antes del torneo. Contra marzo–mayo, el salto durante los partidos es de 0.6–0.8% (no significativo). El rango es de 0.6% a 2.8% según la base.
+- **Cautela:** casi la mitad del 1.8% viene del transporte aéreo, que es muy volátil (sin él, 1.1%, p = 0.06). Además, el tamaño depende del periodo de comparación. Los servicios de las sedes estuvieron abajo de abril de 2025 a febrero de 2026 y volvieron a su nivel en marzo de 2026, antes del torneo. Contra marzo–mayo, el salto durante los partidos es de 0.8% (p = 0.27) y casi todo es el avión (sin avión, 0.2%); la triple diferencia con esa base da 1.4% (p = 0.13). El rango es de 0.6% a 2.8% según la base.
+- **Por sede** (servicios sin avión, base larga): Guadalajara +1.95% (p = 0.04), Monterrey +1.62% (p = 0.09), CDMX −0.28%. Contra marzo–mayo, las tres quedan abajo de 0.5%.
 
 **PROFECO: confirma, con más precisión, que los bienes no se movieron.**
 - Cerveza, refrescos, agua, botanas, licores y pollo rostizado: **+0.19%** (IC −0.44 a +0.75). El intervalo descarta alzas de más de ~0.8%.
@@ -71,9 +72,9 @@ La teoría dice que un choque de demanda temporal y local, como miles de aficion
 2. **El precio se fija localmente.** La fonda decide su precio; Walmart fija el suyo para una región.
 3. **El comprador busca poco.** Un visitante no compara precios como un residente.
 
-Los servicios (comida fuera de casa, estacionamiento, centros nocturnos, autobús foráneo) cumplen las tres. Los bienes empacados no cumplen ninguna. Los datos son consistentes con eso:
+Los servicios con lugares limitados (estacionamiento, asientos de autobús, centros nocturnos) cumplen más de estas condiciones que los bienes empacados, que se resurten en días y cuyo precio fija la cadena. Los datos son consistentes con eso, con una advertencia:
 
-- **INPC:** servicios entre +0.6% y +2.8% según la base (evidencia moderada); bienes ≈ 0.
+- **INPC:** servicios entre +0.6% y +2.8% según la base (evidencia moderada); bienes ≈ 0. Pero el alza de servicios empezó en marzo de 2026, así que no sabemos si fue anticipación al Mundial u otra causa.
 - **PROFECO:** bienes ≈ 0 con intervalo angosto, también cerca del estadio, y sin prima de precio en las sedes dentro de la misma cadena.
 
 Esta es la **heterogeneidad justificada por teoría** que pide la consigna: comerciables contra no comerciables, con un mecanismo consistente con los datos.
@@ -88,7 +89,7 @@ Esta es la **heterogeneidad justificada por teoría** que pide la consigna: come
 | Aficionados en ciudades vecinas (contagio) | Vecinas con alza | Excluir vecinas (INPC) o incluirlas (PROFECO) | INPC servicios 1.83%; PROFECO 0.20% |
 | Cambio en qué tiendas o productos se miden | Composición distinta antes y después | PROFECO: mismo producto en la misma tienda | Bienes ≈ 0 |
 | El promedio de la ciudad diluye un efecto local | Alza solo cerca del estadio | PROFECO: distancia al estadio y al Fan Fest | Sin alza cerca, en bienes |
-| Anticipación (los servicios de las sedes vuelven a su nivel en marzo 2026) | Cambio antes del torneo | INPC: base corta contra base larga | Base corta +0.8%, larga +1.8% |
+| Anticipación (los servicios de las sedes vuelven a su nivel en marzo 2026) | Cambio antes del torneo | INPC: base corta contra base larga | Base corta +0.8% (casi todo avión), larga +1.8%; no se puede distinguir de otra causa local |
 | Solo 3 sedes | Errores agrupados poco confiables | Permutación y Conley–Taber en ambas | p-valores honestos (~0.03–0.4) |
 | Efecto en todo el país, que la diferencia en diferencias no ve | Alza nacional fuera de la temporada normal | Prueba nacional: 2026 contra 2018–2025 (INPC) y contra 2025 (PROFECO) ([`prueba_nacional.md`](prueba_nacional.md)) | Sin alza nacional en complementarios; los licores bajan ~3% en las dos bases |
 
@@ -118,6 +119,6 @@ Con solo 3 sedes, cada base detecta efectos de distinto tamaño. Es el efecto qu
 
 ## 8. Resumen en una frase
 
-- El INPC nos dice **qué** subió, con evidencia moderada: los servicios locales, entre 0.6% y 2.8% según la base de comparación.
+- El INPC nos dice **qué** subió, con evidencia moderada: los servicios locales, entre 0.6% y 2.8% según la base de comparación, sobre todo en Guadalajara y Monterrey. Pero el alza empezó en marzo, antes del torneo.
 - PROFECO nos dice **qué no subió**: los bienes de tienda no se movieron, ni cerca del estadio. Eso es consistente con que las cadenas cobren lo mismo en las sedes que en el resto de su región.
 - La prueba nacional confirma que tampoco subieron en el resto del país. Si acaso bajaron, sobre todo los licores.

@@ -466,32 +466,32 @@ def main():
           f"{', '.join(etiqueta_t(t) for t in sorted(p.t.unique()))}")
 
     tab = did_principal(p)
-    tab.round(4).to_csv(C.TAB / "profeco_did_principal.csv", index=False)
+    tab.round(6).to_csv(C.TAB / "profeco_did_principal.csv", index=False)
     cols = ["conjunto", "periodo", "beta", "p_permutacion", "ic95_inf", "ic95_sup",
             "beta_CDMX", "beta_Guadalajara", "beta_Monterrey", "ciudades_control", "pares_sedes"]
     print("\nDiD principal (%):\n", tab[cols].round(3).to_string(index=False))
 
     gr = did_por_grupo(p)
-    gr.round(4).to_csv(C.TAB / "profeco_did_por_grupo.csv", index=False)
+    gr.round(6).to_csv(C.TAB / "profeco_did_por_grupo.csv", index=False)
     print("\nPor grupo, durante:\n", gr[["tipo", "grupo", "beta", "p_permutacion", "ic95_inf",
                                          "ic95_sup", "beta_CDMX", "beta_Guadalajara",
                                          "beta_Monterrey", "pares_sedes"]].round(3).to_string(index=False))
 
     rob = robustez(p)
-    rob.round(4).to_csv(C.TAB / "profeco_robustez.csv", index=False)
+    rob.round(6).to_csv(C.TAB / "profeco_robustez.csv", index=False)
     print("\nRobustez:\n", rob[["conjunto", "prueba", "beta", "p_permutacion", "ic95_inf",
                                 "ic95_sup"]].round(3).to_string(index=False))
 
     reg = regresion_panel(p)
-    reg.round(4).to_csv(C.TAB / "profeco_regresion_panel.csv", index=False)
+    reg.round(6).to_csv(C.TAB / "profeco_regresion_panel.csv", index=False)
     print("\nRegresión de panel equivalente (complementarios, peso por par):\n", reg.round(4).to_string(index=False))
 
     het = heterogeneidad_distancia(p)
-    het.round(4).to_csv(C.TAB / "profeco_heterogeneidad_distancia.csv", index=False)
+    het.round(6).to_csv(C.TAB / "profeco_heterogeneidad_distancia.csv", index=False)
     print("\nCerca vs. lejos dentro de las sedes:\n", het.round(3).to_string(index=False))
 
     ev, pre = estudio_evento(p)
-    ev.round(4).to_csv(C.TAB / "profeco_estudio_evento.csv", index=False)
+    ev.round(6).to_csv(C.TAB / "profeco_estudio_evento.csv", index=False)
     print("\nPrueba conjunta de tendencias previas:\n", pre.round(3).to_string(index=False))
     print("\nEstudio de evento:\n", ev.pivot(index="periodo", columns="conjunto", values="beta")
           .reindex([etiqueta_t(t) for t in sorted(p.t.unique())]).round(2).to_string())

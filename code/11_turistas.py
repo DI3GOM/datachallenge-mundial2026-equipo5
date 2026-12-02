@@ -171,7 +171,7 @@ def main():
             tab, n_ctrl = inferir(t)
             efectos.append(tab.assign(indicador=nombre, base=etiqueta, ciudades_control=n_ctrl))
     efectos = pd.concat(efectos, ignore_index=True)
-    efectos.round(4).to_csv(C.TAB / "turistas_efecto.csv", index=False)
+    efectos.round(6).to_csv(C.TAB / "turistas_efecto.csv", index=False)
     print("\nChoque de turistas (%, 2026 vs. lo normal, sede − control):\n",
           efectos.pivot_table(index=["indicador", "base"], columns="sede", values="efecto").round(1).to_string())
     print("\np-valores:\n", efectos.pivot_table(index=["indicador", "base"], columns="sede", values="p").round(2).to_string())

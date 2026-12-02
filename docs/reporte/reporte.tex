@@ -13,10 +13,11 @@
 \graphicspath{{../../output/figures/}}
 \setlength{\parskip}{2pt}
 \setlength{\parindent}{0pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \setlist{nosep,leftmargin=1.2em}
 \captionsetup{font=small,labelfont=bf,skip=3pt}
-\newcommand{\completar}[1]{\textcolor{red}{[#1]}}
 \newcommand{\seccion}[1]{\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
+\newcommand{\repo}[1]{\href{https://github.com/DI3GOM/datachallenge-mundial2026-equipo5/blob/master/#1}{\texttt{#1}}}
 
 \begin{document}
 
@@ -31,62 +32,66 @@ Repositorio: \url{https://github.com/DI3GOM/datachallenge-mundial2026-equipo5}
 \vspace{4pt}
 \seccion{Resumen ejecutivo}
 
-\textbf{Pregunta.} ¿Cuánto subieron, por el Mundial, los precios de los bienes y servicios que
-se consumen junto con el futbol (sin hospedaje) en Ciudad de México, Guadalajara y Monterrey
-durante las quincenas con partidos (11 de junio al 5 de julio de 2026)?
+\textbf{Pregunta.} ¿Cuánto subieron, por el Mundial, los precios de lo que se consume junto con el
+futbol (comida y bebida, transporte, botanas, cerveza, pantallas; sin hospedaje) en Ciudad de México,
+Guadalajara y Monterrey durante las quincenas con partidos (11 de junio al 5 de julio de 2026)?
 
-\textbf{Cómo lo medimos.} Con el Índice Nacional de Precios al Consumidor (INPC) por ciudad de
-INEGI estimamos una diferencia en diferencias: comparamos el cambio de precio de 14 productos
-complementarios en las 3 sedes contra el de las otras 52 ciudades del INPC, con efectos fijos
-ciudad$\times$producto y producto$\times$quincena. Como solo hay 3 ciudades tratadas, la
-inferencia es por permutación de sedes (Fisher; Conley y Taber). Una segunda fuente, los precios
-por tienda de PROFECO, mide el mismo producto en la misma tienda y su distancia al estadio.
+\textbf{Cómo lo medimos.} Usamos el Índice Nacional de Precios al Consumidor (INPC) de INEGI, que
+mide precios por ciudad cada quincena. Comparamos cuánto cambiaron los precios de 14 productos
+complementarios en las 3 sedes contra cuánto cambiaron en las otras 52 ciudades del INPC, donde no
+hubo partidos (\emph{diferencia en diferencias}). Si sin Mundial los dos grupos se hubieran movido
+igual, la diferencia entre los dos cambios es el efecto del Mundial. Como solo hay 3 sedes, para
+saber si el resultado puede ser casualidad repetimos el cálculo fingiendo que las sedes eran otras
+3 ciudades, en las 26,235 combinaciones posibles. Una segunda fuente, los precios por tienda de
+PROFECO, compara el mismo producto en la misma tienda.
 
 \textbf{Resultados principales.}
 \begin{enumerate}
-\item \textbf{Los servicios probablemente subieron, con evidencia moderada.} En el grupo de
-  servicios (comida fuera de casa, transporte y centros nocturnos), los precios subieron
-  \textbf{1.8\%} más en las sedes (IC 95\%: $-0.3$ a 3.8; $p=0.10$). Casi la mitad viene del
-  transporte aéreo, muy volátil; sin él, 1.1\% ($p=0.06$). El tamaño depende del periodo de
-  comparación: los servicios de las sedes estuvieron abajo de abril de 2025 a febrero de 2026 y
-  volvieron a su nivel en marzo, antes del torneo, así que contra marzo--mayo de 2026 el salto
-  durante los partidos es de solo 0.6--0.8\% (no significativo). Al descontar la estacionalidad
-  propia de las sedes (triple diferencia), el efecto es \textbf{2.8\%} (IC 95\%: 0.2 a 5.3;
-  $p=0.03$), la única variante significativa al 5\%. Lo que más sube es estacionamiento (+3.9\%),
-  autobús foráneo (+2.6\%) y centros nocturnos (+1.9\%); restaurantes y fondas no cambiaron.
-\item \textbf{Los bienes comerciables no subieron.} Cerveza, refrescos, botanas y pantallas: $-0.6\%$
-  en el INPC ($p=0.67$). Con PROFECO (mismo producto, misma tienda): +0.2\% (IC 95\%: $-0.4$ a
-  0.8), lo que descarta alzas mayores a 0.8\%. Tampoco subieron en las tiendas cercanas al estadio
-  o al Fan Fest, aunque ahí hay pocas tiendas.
-\item \textbf{Es consistente con precios fijados por cadena.} Dentro de la misma cadena y
-  producto, las tiendas de las sedes no son más caras que las del resto del país (diferencia
-  mediana: 0.0\%), y la cadena explica más dispersión del precio entre tiendas que la ciudad
-  (62\% contra 31\%).
-\item \textbf{Tampoco hubo un alza nacional.} Frente a los mismos meses de 2018--2025 (sin 2020),
-  los complementarios no subieron en todo el país durante el torneo; el tequila y otros licores
-  incluso bajaron cerca de 3\% en el INPC, igual que los licores en PROFECO.
+\item \textbf{Los servicios de las sedes terminaron más caros, pero el alza empezó antes del
+  torneo.} Comida fuera de casa, transporte y centros nocturnos subieron \textbf{1.8\%} más en las
+  sedes que en el resto del país, frente a su nivel de enero de 2025 a mayo de 2026 (intervalo de
+  confianza al 95\%, IC: $-0.3$ a 3.8; $p=0.10$). Al descontar la temporada de verano propia de las
+  sedes, el efecto es \textbf{2.8\%} (IC: 0.2 a 5.3; $p=0.03$). Pero casi todo ese aumento ocurrió
+  en marzo de 2026, tres meses antes del primer partido. Durante los partidos, el salto adicional
+  fue de solo 0.8\% ($p=0.27$), y vino casi todo del boleto de avión (sin avión, 0.2\%). Por ciudad,
+  el alza se concentra en Guadalajara (+1.9\%, $p=0.04$) y Monterrey (+1.6\%, $p=0.09$); en CDMX no
+  hubo.
+\item \textbf{Los bienes no subieron.} Cerveza, refrescos, botanas y pantallas: $-0.6\%$ en el
+  INPC ($p=0.67$). Con PROFECO, en bebidas, botanas y comida: +0.2\% (IC: $-0.4$ a 0.8), lo que
+  descarta alzas mayores a 0.8\%. Tampoco subieron en las tiendas a menos de 5 km del estadio o
+  del Fan Fest.
+\item \textbf{Las cadenas cobran lo mismo en las sedes.} Dentro de la misma cadena y producto, las
+  tiendas de las sedes no son más caras que las del resto del país (diferencia mediana: 0.0\%).
+\item \textbf{Tampoco hubo un alza en todo el país.} Frente a los mismos meses de 2018--2025 (sin
+  2020), los complementarios no subieron a nivel nacional durante el torneo.
 \end{enumerate}
 
-\textbf{Conclusión.} Los datos son consistentes con un choque de demanda local y temporal: subieron
-los servicios cuya capacidad no crece en semanas y cuyo precio se decide localmente (lugares de
-estacionamiento, asientos de autobús, centros nocturnos), pero no los bienes que venden cadenas
-nacionales con precios regionales. Los efectos son moderados e imprecisos: con 3 sedes solo
-podemos detectar alzas de ${\sim}3\%$ en servicios (INPC) y ${\sim}0.9\%$ en bienes (PROFECO).
-Además, los datos promedian toda la zona metropolitana y toda la quincena, así que es probable que
-junto a los estadios o en días de partido el alza haya sido mayor.
+\textbf{Conclusión.} El Mundial no subió los precios de los bienes que se venden en tiendas. Hay
+evidencia moderada de que los servicios de las sedes subieron entre 0.6\% y 2.8\% (según contra qué
+periodo se compare), sobre todo en Guadalajara y Monterrey y en servicios con lugares limitados
+(estacionamiento, autobús, centros nocturnos). Pero esa alza empezó en marzo, así que no podemos
+saber si fue anticipación al Mundial u otra causa. Con 3 sedes solo podemos detectar alzas de
+${\sim}3\%$ en servicios; además, los datos promedian toda la ciudad y toda la quincena, así que
+junto a los estadios o en días de partido el alza pudo ser mayor.
+
+\textbf{Palabras que usamos.} \emph{Sede:} CDMX, Guadalajara o Monterrey. \emph{Control:} las
+ciudades sin partidos. \emph{Genérico:} un producto del INPC (p.\ ej., ``cerveza''). \emph{1Q y 2Q:}
+primera y segunda quincena del mes. \emph{Base:} el periodo antes del torneo contra el que
+comparamos (larga: enero 2025 a mayo 2026; corta: marzo a mayo 2026). \emph{IC 95\%:} rango de
+valores compatibles con los datos. \emph{$p$:} qué tan probable es ver un efecto así de grande solo
+por casualidad, si el Mundial no hubiera hecho nada; si es menor a 0.05, decimos que es
+\emph{significativo}.
 
 \newpage
 \seccion{(a) Pregunta}
-¿Cuál fue el efecto causal del Mundial sobre los precios de los productos complementarios al
-futbol en las tres ciudades sede, durante las quincenas con partidos? Llamamos
-\emph{complementarios} a lo que se consume más cuando se ve o se asiste a un partido: comer y beber
-fuera de casa (loncherías y fondas, restaurantes, pizzas, centros nocturnos), moverse
-(taxi, estacionamiento, autobús foráneo, avión), y ver o jugar en casa (cerveza, refrescos, papas,
-botanas, televisores, artículos deportivos). Hoteles y paquetes turísticos quedan fuera, como pide
-la consigna. Además preguntamos: ¿el efecto difiere entre servicios locales y bienes comerciables?
-¿se concentra cerca de los estadios? El torneo es un buen experimento: México se eligió como sede
-en 2018 y las ciudades en 2022, con años de anticipación y por criterios de FIFA (tamaño de la
-ciudad, estadios), no por la evolución de estos precios.
+¿Cuál fue el efecto causal del Mundial sobre los precios de los productos complementarios al futbol
+en las tres ciudades sede, durante las quincenas con partidos? Llamamos \emph{complementarios} a lo
+que se consume más cuando se ve o se asiste a un partido: comer y beber fuera de casa (loncherías y
+fondas, restaurantes, pizzas, centros nocturnos), moverse (taxi, estacionamiento, autobús foráneo,
+avión) y ver el partido en casa (cerveza, refrescos, papas, botanas, televisores, artículos
+deportivos). Hoteles y paquetes turísticos quedan fuera, como pide la consigna. También preguntamos
+si el efecto es distinto en servicios y en bienes, y si se concentra cerca de los estadios. Las
+sedes se eligieron en 2018--2022 por criterios de FIFA (tamaño, estadios), no por estos precios.
 
 \seccion{(b) Datos}
 \begin{center}
@@ -96,180 +101,181 @@ ciudad, estadios), no por la evolución de estos precios.
 & \textbf{Principal: INPC por ciudad (INEGI)} & \textbf{Segunda fuente: Quién es Quién en los Precios (PROFECO)} \\
 \midrule
 Quién lo recaba & INEGI, con precios de una muestra fija de establecimientos en cada ciudad & PROFECO, con visitas a supermercados, tiendas de conveniencia y departamentales \\
-Periodo & 1Q ene 2018 a 2Q oct 2026 (212 quincenas); estimación desde 1Q ene 2025 & 24 quincenas entre ene 2025 y jul 2026 (faltan 1Q feb, mar y abr de 2026 y algunas de 2025) \\
-Unidad & Índice (base 2Q jul 2018 = 100) de un producto genérico en una ciudad y quincena & Precio en pesos de un producto (marca y presentación) en una tienda; lo promediamos por quincena \\
-Población & Consumo de los hogares urbanos de 55 ciudades (canasta y ponderadores 2024) & 651 tiendas (276 en sedes) y 691 productos; tiendas de cadena en ciudades grandes \\
-Virtudes & Oficial y pública; quincenal; 52 ciudades de control; 8 años de historia; incluye servicios & Mismo producto en la misma tienda; coordenadas de cada tienda; permite comparar cadenas \\
-Limitaciones & Promedia toda la zona metropolitana; es un índice; sin ventas ni boletos & Sin servicios; pocas tiendas en Guadalajara (26) y Monterrey (27); solo dos años \\
+Periodo & 1Q ene 2018 a 2Q oct 2026 (212 quincenas); la estimación usa desde 1Q ene 2025 & 24 quincenas entre ene 2025 y jul 2026 (faltan 1Q feb, mar y abr de 2026 y algunas de 2025) \\
+Unidad & Índice (2Q jul 2018 = 100) de un genérico en una ciudad y quincena & Precio en pesos de un producto (marca y presentación) en una tienda, promediado por quincena \\
+Población & Consumo de los hogares urbanos de 55 ciudades & 651 tiendas (276 en sedes) y 691 productos; tiendas de cadena en ciudades grandes \\
+Virtudes & Oficial y pública; quincenal; 52 ciudades de control; 8 años de historia; incluye servicios & Mismo producto en la misma tienda; ubicación de cada tienda; permite comparar cadenas \\
+Limitaciones & Promedia toda la zona metropolitana; es un índice, no un precio; sin ventas (por eso usamos precios) ni boletos & Sin servicios; pocas tiendas en Guadalajara (26) y Monterrey (27); solo dos años \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\vspace{-4pt}
-Ninguna de las dos fuentes trae ventas; la consigna pide precios \emph{y/o} ventas, así que
-trabajamos con precios. Las encuestas de INEGI con ventas (EMEC, EMS) solo están por estado y
-mezclan restaurantes con hoteles.
+\vspace{-6pt}
 
 \seccion{(c) Ecuación}
-Sea $y_{cjt} = 100\cdot\ln(\text{índice})$ del producto genérico $j$ en la ciudad $c$ y la quincena $t$:
+Usamos $y_{cjt} = 100\cdot\ln(\text{índice})$ del genérico $j$ en la ciudad $c$ y la quincena $t$.
+Con el logaritmo, una diferencia de 1 en $y$ equivale a cerca de 1\% en el precio:
 \begin{equation}
 y_{cjt} = \alpha_{cj} + \delta_{jt} + \beta\,(\text{Sede}_c \times \text{Mundial}_t) + \gamma\,(\text{Sede}_c \times \text{Después}_t) + \varepsilon_{cjt}
 \end{equation}
 \begin{itemize}
-\item $\alpha_{cj}$: efecto fijo ciudad$\times$producto (por ejemplo, el estacionamiento es más caro en CDMX).
-\item $\delta_{jt}$: efecto fijo producto$\times$quincena; absorbe lo que le pasa a cada producto en
-  todo el país: inflación, el aumento del IEPS a refrescos en enero de 2026, vacaciones y temporada.
-\item $\text{Sede}_c = 1$ para CDMX, Guadalajara y Monterrey. $\text{Mundial}_t = 1$ en la 1Q y 2Q
-  de junio y la 1Q de julio de 2026, las quincenas con los 13 partidos en México (el torneo siguió
-  hasta el 19 de julio, pero el último partido en México fue el 5). $\text{Después}_t = 1$ de la
-  2Q de julio a la 2Q de octubre de 2026.
+\item $\alpha_{cj}$ (ciudad$\times$genérico): el nivel propio de cada producto en cada ciudad
+  (el estacionamiento es más caro en CDMX). Así comparamos cambios, no niveles.
+\item $\delta_{jt}$ (genérico$\times$quincena): lo que le pasa a cada producto en todo el país:
+  inflación, el IEPS a refrescos de enero de 2026, vacaciones.
+\item $\text{Sede}_c = 1$ en CDMX, Guadalajara y Monterrey. $\text{Mundial}_t = 1$ en la 1Q y 2Q de
+  junio y la 1Q de julio de 2026, las quincenas con los 13 partidos en México (el último fue el 5
+  de julio). $\text{Después}_t = 1$ de la 2Q de julio a la 2Q de octubre de 2026.
 \item \textbf{$\boldsymbol\beta$ es el parámetro de interés}: cuánto más (en \%) cambiaron los
-  precios en las sedes durante el torneo que en las otras 52 ciudades, frente a ene 2025--may
-  2026. Es el efecto promedio sobre las tres sedes tratadas. $\gamma$ mide si el alza se quedó
-  después.
+  precios en las sedes durante los partidos que en las 52 ciudades de control, frente a la base
+  (enero 2025 a mayo 2026). $\gamma$ mide si el alza se quedó después. $\varepsilon_{cjt}$ es el
+  ruido.
 \end{itemize}
-Se estima por separado para servicios, bienes comerciables y placebos (tortilla, detergentes,
-analgésicos, pañales, consulta médica, mantenimiento de auto). El estudio de evento cambia
-$\beta$ y $\gamma$ por un coeficiente por quincena, con la 2Q de mayo de 2026 como referencia.
-\textbf{Inferencia:} con 3 ciudades tratadas, el error agrupado por ciudad no es confiable (da
-$p=0.02$ en servicios). Reportamos el $p$ de la permutación exacta de Fisher (se asigna ``sede'' a
-las 26,235 tripletas posibles de ciudades) y el intervalo de Conley y Taber, que usa como error la
-distribución de los ``efectos'' de las 22,100 tripletas de ciudades de control. Con PROFECO, la
-ecuación es la misma con tienda$\times$producto y producto$\times$quincena como efectos fijos,
-comparando mayo con las quincenas del torneo. \textbf{Notación:} 1Q y 2Q son la primera y segunda
-quincena del mes; un \emph{genérico} es un producto del INPC (p.\ ej., cerveza); la \emph{base} es
-el periodo antes del torneo contra el que se compara (larga: ene 2025--may 2026; corta: mar--may 2026).
+\textbf{Cómo se calcula $\boldsymbol\beta$.} Como todas las ciudades tienen todos los genéricos en
+todas las quincenas, $\beta$ de la regresión es exactamente esta cuenta (el código lo comprueba):
+(1) para cada ciudad y genérico, promedio de $y$ en las 3 quincenas del torneo menos su promedio en
+la base; (2) promedio de eso entre genéricos, con el mismo peso para cada uno; (3) $\beta$ =
+promedio de las 3 sedes menos promedio de las 52 ciudades de control. La estimamos por separado
+para servicios, bienes y placebos (tortilla, detergentes, analgésicos, pañales, consulta médica y
+mantenimiento de auto, que no deberían responder al futbol). En el \emph{estudio de evento}
+(Figura 1) hacemos la misma cuenta quincena por quincena, contra la 2Q de mayo de 2026.
+Elegimos diferencia en diferencias porque el torneo llegó a 3 ciudades y fechas conocidas, y
+hay muchas ciudades sin partidos medidas igual.
 
-\newpage
+\textbf{¿Puede ser casualidad?} Con solo 3 sedes, el error estándar usual (agrupado por ciudad)
+subestima la incertidumbre: en servicios da $p=0.02$. Por eso usamos dos métodos que no dependen de
+tener muchas ciudades tratadas. \emph{Permutación de Fisher:} calculamos $\beta$ fingiendo que las
+sedes son cualquier otra combinación de 3 de las 55 ciudades (26,235 combinaciones); $p$ es la
+fracción de combinaciones con un $\beta$ igual o más grande (en valor absoluto) que el real.
+\emph{Intervalo de Conley y Taber:} calculamos el ``efecto'' falso de cada combinación de 3
+ciudades de control (22,100) para ver cuánto varía $\beta$ por puro ruido, y con eso armamos el IC
+95\%. Como usan distribuciones un poco distintas, el IC y el $p$ pueden no coincidir exactamente.
+\textbf{PROFECO} sigue la misma idea con precios en pesos: cambio de cada producto en cada tienda
+entre mayo y el torneo, menos el del mismo producto en 29 ciudades a más de 100 km de un estadio,
+promediado por ciudad. Todo esto, paso a paso y con ejemplos, está en \repo{docs/metodologia.md}.
+
 \seccion{(d) Resultados principales}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{rep_estudio_evento.png}
-\caption{Estudio de evento (INPC): diferencia entre sedes y no sedes por quincena, relativa a la 2Q
-de mayo de 2026. Banda: IC 95\% de Conley y Taber. Franja gris: quincenas con partidos. $\beta$ se
-compara con el promedio de ene 2025--may 2026, no con mayo; por eso no coincide con el salto visible.}
+\includegraphics[width=0.86\textwidth]{rep_estudio_evento.png}
+\caption{Estudio de evento (INPC). Cada punto es la diferencia de precio entre sedes y no sedes en esa
+quincena, menos la misma diferencia en la 2Q de mayo de 2026 (que vale 0). Por ejemplo, $-2$ quiere
+decir que, frente a mayo, las sedes estaban 2\% más baratas que el resto del país. Línea punteada:
+promedio de la base (ene 2025--may 2026). Línea negra corta: promedio de las 3 quincenas con partidos
+(franja gris). $\beta$ es la distancia entre las dos líneas. Banda: IC 95\% de Conley y Taber.}
 \end{figure}
 \begin{table}[H]
 \centering\footnotesize
-\caption{Efecto del Mundial sobre los precios en las sedes (\%). IC 95\% de Conley y Taber; $p$ por permutación de sedes.}
+\caption{Efecto del Mundial sobre los precios en las sedes (\%). IC 95\% de Conley y Taber; $p$ por
+permutación. INPC: base ene 2025--may 2026, 52 ciudades de control y $\gamma$ de la 2Q jul a la 2Q oct.
+PROFECO: base mayo de 2026, 29 ciudades de control y $\gamma$ solo en la 2Q jul (no hay datos después).}
 \input{../../output/tables/rep_tabla1_resultados.tex}
 \end{table}
 
-\textbf{Tamaño del efecto.} Un alza de 1.8\% en servicios es moderada: en 2025 los servicios de
-las ciudades que no son sede subieron 0.21\% por quincena, así que equivale a unos 4 meses de
-inflación normal de servicios. Hay que leerla con cuidado (Figura 1): frente a la 2Q de mayo de 2026, los servicios de las sedes
-estuvieron 1.7 puntos abajo de abril de 2025 a febrero de 2026, volvieron a su nivel en marzo de
-2026, subieron 0.6 puntos más durante los partidos (no significativo) y en julio regresaron al
-nivel de marzo--mayo. El 1.8\% mezcla, entonces, el salto del torneo con esa recuperación previa.
-En bienes, el intervalo de PROFECO descarta alzas mayores a 0.8\%.
+\textbf{Tamaño del efecto.} En servicios, $\beta = 1.8\%$. Es moderado: en 2025 los servicios de
+las ciudades sin partidos subieron 0.21\% por quincena, así que 1.8\% equivale a unos 4 meses de
+inflación normal. Pero la Figura 1 muestra de dónde sale: de abril de 2025 a febrero de 2026 los
+servicios de las sedes estaban abajo de su nivel de mayo (promedio de la base: $-1.18$); en marzo
+de 2026 regresaron a ese nivel, y durante los partidos quedaron apenas arriba (0.62). Así que
+$\beta = 0.62 - (-1.18) = 1.80$ junta dos cosas: la subida de marzo y un salto chico durante los
+partidos. Contra marzo--mayo, ese salto es de 0.8\% (unos 2 meses de inflación normal).
 
-\textbf{Qué tan generalizable es.} $\beta$ es el efecto promedio en tres zonas metropolitanas grandes
-que ya recibían turismo, elegidas por FIFA por su tamaño y sus estadios, medido con la muestra fija
-de establecimientos de INEGI repartida en toda la ciudad. Por eso probablemente diluye un efecto
-mayor cerca de los estadios o en días de partido. Aplica a megaeventos en ciudades grandes; en una
-ciudad pequeña el mismo número de visitantes sería un choque mayor. No aplica a bienes que venden
-cadenas nacionales.
+\textbf{Qué tan generalizable es.} $\beta$ es el efecto promedio en tres ciudades grandes que ya
+recibían turismo, medido en toda la ciudad; probablemente diluye un efecto mayor junto a los
+estadios. Sirve para megaeventos en ciudades grandes, no para ciudades pequeñas, donde los
+visitantes pesarían más, ni para bienes de cadenas nacionales.
 
 \seccion{(e) Supuestos, en este contexto}
 \begin{enumerate}
-\item \textbf{Sin Mundial, los servicios de las sedes habrían seguido a los del resto del país.}
-  Es decir, el estacionamiento, el autobús foráneo o los centros nocturnos de las sedes habrían
-  cambiado igual que en las otras 52 ciudades. La prueba conjunta de diferencias antes del torneo no es significativa ($p=0.37$ en
-  servicios, 0.39 en bienes, 0.94 en placebos), pero con 3 sedes tiene poco poder, y la Figura 1
-  muestra que los servicios de las sedes estuvieron abajo de abril de 2025 a febrero de 2026.
-  \textbf{La amenaza principal es la temporada de verano}:
-  en destinos de playa (Cancún, Acapulco, La Paz) los servicios suben más en verano que en las
-  grandes ciudades. En 2018--2025, los servicios de las sedes \emph{siempre} se quedaron atrás en
-  junio--julio ($-0.7$ puntos en promedio). Si eso pasó en 2026, $\beta$ \emph{subestima} el
-  efecto. Por eso hacemos la triple diferencia (sección f).
+\item \textbf{Sin Mundial, los precios de las sedes habrían cambiado igual que en las otras 52
+  ciudades.} Antes del torneo, la prueba conjunta de diferencias no es significativa ($p=0.37$ en
+  servicios, 0.39 en bienes, 0.94 en placebos), aunque con 3 sedes tiene poco poder. \textbf{La amenaza principal es el verano}: en
+  2018--2025, los servicios de las sedes \emph{siempre} se quedaron atrás en junio--julio ($-0.7$
+  puntos en promedio), porque en verano suben más en destinos de playa. Si eso pasó en 2026, $\beta$
+  \emph{subestima} el efecto. Por eso hacemos la triple diferencia (sección f).
 \item \textbf{Anticipación.} Las fechas se conocían desde años antes, así que los negocios podían
-  ajustar precios antes del torneo. El regreso de los servicios de las sedes a su nivel en marzo
-  de 2026 podría ser anticipación, pero los datos no permiten distinguirlo de un choque local
-  distinto. Contra la base larga, $\beta$ incluye ese cambio; contra la base corta (mar--may 2026)
-  solo mide el salto durante los partidos (0.8\%, $p=0.27$).
-\item \textbf{Sin contagio a las ciudades de control.} Aficionados pudieron alojarse o pasear en
-  ciudades cercanas (Toluca, Cuernavaca, Pachuca, Saltillo), y los partidos de México se vieron en
-  todo el país. Ambas cosas sesgarían $\beta$ hacia cero. Excluimos las ciudades vecinas y
-  revisamos si hubo un alza nacional (sección f): no la hubo.
-\item \textbf{Ningún otro choque exclusivo de las sedes en esas quincenas.} Los choques nacionales
-  (como el IEPS a refrescos de enero de 2026) los absorbe $\delta_{jt}$; los productos placebo, que
-  no deberían responder al futbol, tampoco se mueven.
-\item \textbf{Composición estable.} El INPC sigue los mismos establecimientos y la canasta 2024 ya
-  estaba vigente desde 2024; PROFECO compara el mismo producto en la misma tienda.
+  subir precios antes del torneo. La subida de marzo de 2026 podría ser eso, pero los datos no
+  permiten distinguirla de otro cambio local. Contra la base larga, $\beta$ la incluye; contra la
+  base corta (marzo a mayo de 2026), solo mide el salto durante los partidos.
+\item \textbf{Sin contagio a las ciudades de control.} Aficionados pudieron ir a ciudades cercanas
+  (Toluca, Cuernavaca, Saltillo) y los partidos se vieron en todo el país; eso llevaría $\beta$ a
+  cero. Por eso quitamos las ciudades vecinas y buscamos un alza nacional (sección f).
+\item \textbf{Ningún otro cambio solo en las sedes, y mismos productos.} Los cambios nacionales
+  los absorbe $\delta_{jt}$ y los placebos no se mueven; el INPC sigue la misma canasta y
+  establecimientos, y PROFECO el mismo producto en la misma tienda.
 \end{enumerate}
 
 \seccion{(f) Robustez y heterogeneidad}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\textwidth]{fig_robustez.png}
-\caption{Robustez de $\beta$ (INPC) durante las quincenas con partidos. Punto: $\beta$; línea: IC 95\%
-de Conley y Taber; $p$: permutación de Fisher. Cada fila cambia una sola cosa del diseño principal
-(fila sombreada).}
+\includegraphics[width=0.74\textwidth]{fig_robustez.png}
+\caption{Robustez de $\beta$ (INPC). Cada fila repite el cálculo cambiando una sola cosa respecto a
+la fila sombreada (la principal). Punto: $\beta$; línea: IC 95\%; número: $p$ de la permutación. Hay
+dos tipos de placebo: el panel de la derecha usa productos ajenos al futbol, y las filas ``Mundial
+falso en 2025'' usan los mismos productos en un año sin torneo. Ambos deberían dar cerca de 0.}
 \end{figure}
-\textbf{Robustez.} Elegimos como prueba principal la \textbf{triple diferencia}: el cambio de 2026
-menos el cambio promedio de los mismos meses en 2020--2025. La elegimos porque responde a la
-amenaza que encontramos en los datos (la estacionalidad y la tendencia propias de las sedes). Da
-\textbf{+2.8\%} en servicios (IC 95\%: 0.2 a 5.3; $p=0.03$) y 0.1\% ($p=0.90$) en placebos; con base
-corta da 1.4\% ($p=0.12$). El placebo de un ``Mundial falso'' en 2025 confirma la amenaza: da
-$-1.9\%$ ($p=0.09$), es decir, en un año normal las sedes se quedan atrás.
+\textbf{Robustez.} Nuestra prueba principal es la \textbf{triple diferencia}: el cambio de 2026 menos
+el cambio promedio de los mismos meses en 2020--2025. La elegimos porque responde a la amenaza que
+encontramos: las sedes se quedan atrás cada verano. El ``Mundial falso'' de 2025 lo confirma: con la
+base larga da $-1.9\%$ ($p=0.09$). Con la base larga, la triple diferencia da \textbf{+2.8\%} en
+servicios ($p=0.03$; sin avión, 1.5\%, $p=0.05$) y 0.1\% en placebos. Con la base corta da 1.4\%
+($p=0.13$; sin avión, 0.5\%). Las demás filas dan entre 1.6\% y 1.9\%. En resumen, en servicios
+el efecto va de 0.6\% a 2.8\%: más grande y casi significativo contra la base larga, chico y no
+significativo contra marzo--mayo. Con PROFECO, ninguna de 14 variantes da un alza en bienes. La
+\textbf{prueba nacional} (2026 contra 2018--2025 sin 2020) no encuentra un alza en todo el país.
 
-Las demás variantes (tendencias lineales por ciudad$\times$producto, sin ciudades vecinas ni
-fronterizas, controles menos ruidosos, incluir la final) dan entre +1.6\% y +1.9\%; con base corta
-o solo mayo, 0.6--0.8\%. En suma, el efecto en servicios va de 0.6\% a 2.8\% según la base, y solo
-la triple diferencia con base larga es significativa al 5\%. Con PROFECO, ninguna de 14 variantes
-da un alza en bienes. Por último, la \textbf{prueba nacional} (2026 contra 2018--2025 sin 2020, en
-275 genéricos) no encuentra un alza de los complementarios en todo el país ($-0.5$ puntos en
-bienes, $p=0.22$).
+\textbf{Heterogeneidad (por qué esperarla).} Un aumento de demanda local y de pocas semanas sube el
+precio cuando (i) la oferta no puede crecer rápido, (ii) el precio se decide en el lugar y (iii) el
+comprador, un visitante, compara poco. Los servicios con lugares limitados (estacionamiento,
+asientos de autobús, centros nocturnos) cumplen las tres; los bienes de tienda no: se resurten en
+días y su precio lo fija la cadena. También esperamos más efecto donde los visitantes pesan más:
+en Guadalajara y Monterrey, no en CDMX, que es mucho más grande.
 
-\textbf{Heterogeneidad (justificación teórica).} Un choque de demanda temporal y local sube el
-precio cuando (i) la oferta no puede crecer en semanas, (ii) el precio se fija localmente y (iii)
-el comprador, un visitante, compara poco. Los servicios cumplen las tres; los bienes comerciables
-no: se resurten en días y su precio lo fija la cadena por región. La Tabla 2 es consistente con
-esa predicción, aunque ningún servicio es significativo por sí solo: los que más suben son el avión
-(muy ruidoso) y los de capacidad fija (estacionamientos, asientos de autobús, centros nocturnos);
-restaurantes, fondas y taxis no suben. Por sede, el alza se concentra en Guadalajara y es nula en
-CDMX, la ciudad donde el mismo número de visitantes pesa menos. PROFECO (Figura 3) muestra que
-ningún grupo de bienes sube en las sedes y que, dentro de la misma cadena y producto, las sedes no
-son más caras que el resto del país, lo que es consistente con precios fijados por cadena.
+\textbf{Qué encontramos (Tabla 2).} Contra la base larga, lo que más sube es el avión (muy
+ruidoso), estacionamiento, autobús y centros nocturnos; restaurantes, fondas y taxis no. Ninguno es
+significativo solo, y contra marzo--mayo todos quedan abajo de 1\%, salvo el avión. Estacionamiento y centros nocturnos subieron desde marzo y no bajaron después del
+torneo (estacionamiento, $\gamma = 4.8\%$, $p=0.07$). Por sede, el alza está en Guadalajara y
+Monterrey y no en CDMX, como predice la teoría; ahí también subió la ocupación hotelera durante el
+torneo (5 a 6 puntos, contra $-0.6$ en CDMX, aunque sin significancia; datos de DataTur). En bienes, PROFECO (Figura 3)
+muestra que ningún grupo sube en las sedes y que, dentro de la misma cadena y producto, las sedes
+cobran lo mismo que el resto del país: la cadena fija el precio.
 
 \begin{table}[H]
 \centering\footnotesize
-\caption{Heterogeneidad del efecto durante el Mundial (\%). IC 95\% de Conley y Taber; $p$ por permutación.}
+\caption{Heterogeneidad del efecto durante el Mundial (\%). IC 95\% de Conley y Taber; $p$ por
+permutación. Con una sola sede, el $p$ compara a esa sede con cada una de las 53 ciudades. La fila de
+PROFECO no tiene IC: su $p$ sale de cambiar al azar qué tiendas están ``cerca''.}
 \input{../../output/tables/rep_tabla2_heterogeneidad.tex}
 \end{table}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.83\textwidth]{rep_profeco.png}
-\caption{PROFECO, mismo producto en la misma tienda. Izquierda: efecto por grupo de productos
-(mayo contra 1Q jun--1Q jul 2026; IC 95\% de Conley y Taber). Derecha: precio en tiendas de las
-sedes menos el del resto del país, dentro de la misma cadena, producto y quincena (ene--may 2026);
-las barras de los extremos acumulan diferencias mayores a 15\%.}
+\includegraphics[width=0.72\textwidth]{rep_profeco.png}
+\caption{PROFECO, mismo producto en la misma tienda. Izquierda: $\beta$ por grupo de productos (mayo
+contra 1Q jun--1Q jul 2026) e IC 95\%. Derecha: para cada cadena, producto complementario y quincena
+de 2026 antes del torneo, precio en tiendas de las sedes menos precio en tiendas de control (\%). La
+barra en 0 (de $-0.5\%$ a $0.5\%$) es la más alta: muchas veces la cadena cobra lo mismo. Las barras
+de los extremos juntan diferencias de 15\% o más.}
 \end{figure}
 
 \seccion{(g) Conclusiones}
-Nuestra métrica indica que el Mundial movió precios solo donde la teoría lo predice, con evidencia
-moderada: los servicios subieron entre 0.6\% y 2.8\% en las sedes según la base de comparación
-(casi la mitad del 1.8\% principal viene del avión), mientras que los bienes comerciables no se
-movieron ni en las sedes, ni cerca de los estadios, ni en el resto del país.
-\textbf{Fortalezas:} dos fuentes independientes que coinciden en bienes; inferencia adecuada para 3
-ciudades tratadas; placebos de producto y de año; una triple diferencia que corrige la
-estacionalidad de las sedes; y un mecanismo consistente con los datos.
+Nuestra métrica dice que el Mundial no encareció los bienes que se consumen con el futbol, ni en
+las sedes, ni cerca de los estadios, ni en el resto del país. En servicios hay
+evidencia moderada de un alza de 0.6\% a 2.8\%, concentrada en Guadalajara y Monterrey y en
+servicios con lugares limitados, pero empezó en marzo de 2026: durante los partidos, el salto
+adicional fue chico y vino casi todo del avión.
+\textbf{Fortalezas:} dos fuentes que coinciden en bienes; inferencia correcta para 3 sedes;
+placebos de producto y de año; triple diferencia contra el verano; un mecanismo consistente.
 \textbf{Limitaciones:} con 3 sedes el efecto en servicios es impreciso (solo detectamos alzas de
-${\sim}3\%$), y su tamaño depende de la base, porque los servicios de las sedes volvieron a su
-nivel en marzo de 2026, antes del torneo; los datos promedian toda la ciudad y la quincena, así que
-no ven el alza junto al estadio ni en días de partido; no hay ventas ni precios dentro de los
-estadios; y PROFECO tiene pocas tiendas en Guadalajara y Monterrey.
+${\sim}3\%$) y su tamaño depende de la base; no podemos saber si la subida de marzo fue por el
+Mundial; los datos promedian toda la ciudad y la quincena; no hay ventas ni precios en los
+estadios; PROFECO tiene pocas tiendas en Guadalajara y Monterrey.
 
 \seccion{(h) Uso de IA y contribución de cada miembro}
-\textbf{Uso de IA.} Usamos Claude (Anthropic), a través de Claude Code, para ubicar las fuentes de
-datos (INEGI, PROFECO y DataTur), escribir el código en Python (descarga, limpieza, estimación,
-tablas y gráficas), proponer el diseño y las pruebas de robustez, redactar un primer borrador y
-revisarlo (consigna, claridad y cifras). El equipo dirigió y revisó el trabajo: cuestionó si los
-datos bastaban para detectar un efecto y cómo separar a turistas de residentes (de ahí la prueba
-nacional y un análisis con DataTur en el repositorio), revisó el borrador y decidió qué
-correcciones aplicar. Las tablas se generan desde el código.
+\textbf{Uso de IA.} Usamos Claude (Anthropic), con Claude Code, para ubicar los datos (INEGI,
+PROFECO y DataTur), escribir el código en Python (descarga, limpieza, estimación, tablas y
+gráficas), proponer el diseño y las pruebas, y redactar y revisar el borrador. El equipo dirigió y revisó el trabajo: cuestionó si los datos bastaban y cómo separar a
+turistas de residentes (de ahí la prueba nacional y DataTur) y decidió qué correcciones aplicar.
 
-\textbf{Contribuciones.} Diego Méndez, André Herrera y Luis Victoria contribuimos por igual:
-trabajamos juntos en todas las etapas, desde una misma computadora (por eso el repositorio está a
-nombre de una sola cuenta). Nadie acepta deducción.
+\textbf{Contribuciones.} Diego Méndez, André Herrera y Luis Victoria contribuimos por igual, juntos en todas las etapas y
+desde una misma computadora (por eso el repositorio es de una sola cuenta). Nadie acepta deducción.
 
 \end{document}

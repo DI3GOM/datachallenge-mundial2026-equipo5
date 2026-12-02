@@ -49,14 +49,14 @@ El script verifica que la fila "Principal" reproduzca `tab_did_principal.csv`. C
 | Placebo: Mundial falso en 2025 (base larga) | −1.87 | −4.12 a 0.14 | 0.09 |
 | Placebo: Mundial falso en 2025 (base mar–may) | −0.84 | −2.24 a 0.45 | 0.22 |
 | **Triple diferencia vs. 2020–2025 (base larga)** | **2.78** | 0.19 a 5.26 | **0.03** |
-| Triple diferencia vs. 2019–2025 (base mar–may) | 1.42 | −0.56 a 3.18 | 0.12 |
+| Triple diferencia vs. 2020–2025 (base mar–may) | 1.40 | −0.50 a 3.18 | 0.13 |
 
 Sin transporte aéreo, que es casi puro ruido:
 - Principal: 1.10% (p = 0.06).
 - Triple diferencia con base larga: 1.49% (p = 0.05).
 
 Bienes comerciables:
-- Van de −1.47% a +0.49%; ningún p-valor está por debajo de 0.13.
+- Van de −1.47% a +0.49%; ningún p-valor está por debajo de 0.12.
 
 Placebo:
 - Va de −1.05% a +0.60%.
@@ -78,5 +78,6 @@ Tabla completa: [`tab_robustez.csv`](../output/tables/tab_robustez.csv).
    - **Robustez del reporte:** la triple diferencia con base larga (+2.8%, p = 0.03).
      - Es la prueba que responde a la amenaza que encontró el análisis exploratorio.
      - Su placebo da cero.
-   - **Advertencia:** con 3 sedes, cualquier estimación individual tiene p-valores cercanos a 0.1. La conclusión sólida es el patrón: los servicios suben en todas las variantes, y los bienes y los placebos no.
+   - **Advertencia:** con 3 sedes, cualquier estimación individual tiene p-valores cercanos a 0.1. Los servicios dan positivo en todas las variantes, y los bienes y los placebos no. Pero contra mar–may el salto durante los partidos es chico (0.8%) y casi todo es el avión (sin avión, 0.24%). Por eso el reporte da un rango (0.6% a 2.8%) y no un solo número.
+   - **Años de la triple diferencia:** las dos versiones usan 2020–2025. 2019 queda fuera porque su base larga empezaría en ene 2018, cuando 9 ciudades aún no entran al INPC. Sin 2020 (pandemia), la versión con base larga da 2.74% (p = 0.04).
 4. **Coincide con PROFECO.** El precio de la misma cerveza o refresco en la misma tienda tampoco sube en las sedes: +0.19%, IC −0.44 a +0.75 (`docs/profeco.md`).

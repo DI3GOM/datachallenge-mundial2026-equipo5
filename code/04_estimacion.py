@@ -381,19 +381,19 @@ def main():
           f"{len(perm.todas):,} asignaciones de 3 sedes; {len(perm.de_control):,} tripletas de control")
 
     tab = did_principal(df, perm, ciudades)
-    tab.round(4).to_csv(TAB / "tab_did_principal.csv", index=False)
+    tab.round(6).to_csv(TAB / "tab_did_principal.csv", index=False)
     print("\nDiD principal (β y γ en %):\n",
           tab.drop(columns=["n_obs"]).round(3).to_string(index=False))
 
     gen = did_por_generico(df, perm, ciudades)
-    gen.round(4).to_csv(TAB / "tab_did_por_generico.csv", index=False)
+    gen.round(6).to_csv(TAB / "tab_did_por_generico.csv", index=False)
     print("\nPor genérico, durante el Mundial:\n",
           gen[gen.coeficiente == "beta_durante"][["generico", "tipo", "beta", "p_cluster",
                                                   "p_permutacion", "ic95_inf", "ic95_sup"]]
           .sort_values(["tipo", "beta"]).round(3).to_string(index=False))
 
     ev, pruebas = estudio_evento(df, perm, ciudades)
-    ev.assign(fecha=ev.fecha.dt.date).round(4).to_csv(TAB / "tab_estudio_evento.csv", index=False)
+    ev.assign(fecha=ev.fecha.dt.date).round(6).to_csv(TAB / "tab_estudio_evento.csv", index=False)
     print("\nPrueba conjunta de tendencias previas (permutación):\n", pruebas.round(3).to_string(index=False))
     print("\nEstudio de evento, quincenas −4 a +9:\n",
           ev[ev.k >= -4].pivot(index=["k", "periodo"], columns="grupo", values="beta")

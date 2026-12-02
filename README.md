@@ -20,6 +20,8 @@ Ver [Segunda fuente: PROFECO](#segunda-fuente-profeco-quién-es-quién-en-los-pr
 
 **Cómo encajan las dos bases:** [`docs/datos_y_pregunta.md`](docs/datos_y_pregunta.md) explica qué aporta cada una, qué amenaza al diseño resuelve y qué deja sin responder.
 
+**Metodología paso a paso:** [`docs/metodologia.md`](docs/metodologia.md) explica, sin suponer cursos de econometría, cómo se calcula la regresión, cómo funciona la inferencia por permutación, cómo leer cada figura y tabla del reporte y de qué archivo sale cada número.
+
 ## Datos
 
 | | |
@@ -129,8 +131,8 @@ Se prueban 10 variantes del diseño, cada una cambiando una sola cosa:
 - triple diferencia contra años anteriores.
 
 **Resultados:**
-- Los servicios suben en todas las variantes (+0.6% a +2.8%).
-- La triple diferencia contra 2020–2025 da **+2.8% (IC 95%: 0.2 a 5.3; p = 0.03)**, con el placebo en cero. Quita la estacionalidad y la tendencia propias de las sedes.
+- Los servicios dan entre +0.6% y +2.8% según la base de comparación. Contra la base larga (ene 2025–may 2026) el efecto es más grande y casi significativo; contra mar–may 2026 es chico (0.8%, p = 0.27) y casi todo viene del avión (sin avión, 0.2%). La razón: los servicios de las sedes subieron desde marzo de 2026, antes del torneo.
+- La triple diferencia contra 2020–2025 da **+2.8% (IC 95%: 0.2 a 5.3; p = 0.03)** con la base larga y 1.4% (p = 0.13) con la base corta, con el placebo en cero. Quita la estacionalidad y la tendencia propias de las sedes.
 - Bienes comerciables y placebos no se mueven en ninguna variante.
 
 Detalle e interpretación en [`docs/robustez.md`](docs/robustez.md).
@@ -249,7 +251,7 @@ data/
                           y profeco_precios.parquet, profeco_tiendas.csv, profeco_productos.csv
 output/
   figures/  tables/
-docs/                     datos_y_pregunta.md (cómo encajan las dos bases), eda.md, robustez.md,
+docs/                     metodologia.md (paso a paso), datos_y_pregunta.md (cómo encajan las dos bases), eda.md, robustez.md,
                           profeco_eda.md, profeco.md, prueba_nacional.md, turistas.md
   reporte/                reporte.tex y reporte.pdf (el reporte de 5 páginas)
 ```
@@ -302,7 +304,7 @@ Todo lo que aparece en el reporte (`docs/reporte/reporte.pdf`) se replica con lo
 - prueba nacional (`08`);
 - figuras y tablas del reporte (`09`).
 
-El análisis de turistas con DataTur (`10`, `11`) está en el repositorio, pero no en el reporte.
+El análisis de turistas con DataTur (`10`, `11`) está completo en el repositorio; el reporte solo cita la ocupación hotelera por sede (sección f).
 
 **Extensiones posibles que no se hicieron:**
 - usar los ponderadores del INPC 2024 para traducir el efecto a gasto de los hogares;

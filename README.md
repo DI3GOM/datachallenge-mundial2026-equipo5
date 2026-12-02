@@ -292,21 +292,28 @@ cd docs/reporte && tectonic -X compile reporte.tex
 Para volver a bajar todo desde INEGI (por ejemplo, para agregar quincenas nuevas), usen
 `01_descarga_inpc.py --rehacer`.
 
-## Pendiente
+## Estado del proyecto
 
-- [x] Estimación principal: efectos fijos ciudad×genérico y genérico×quincena, más el estudio de evento.
-- [x] Inferencia con pocas ciudades tratadas: wild cluster bootstrap y permutación de sedes.
-- [x] Heterogeneidad: servicios vs. bienes comerciables, y por sede.
-- [x] Análisis exploratorio de la base (`docs/eda.md`).
-- [x] Segunda fuente: precios de PROFECO por tienda y producto, con robustez (placebo 2025, triple diferencia, tendencias previas) y heterogeneidad por cercanía al estadio y al Fan Fest (`docs/profeco.md`).
-- [ ] Ponderadores del INPC 2024, para traducir el efecto a gasto de los hogares.
-- [ ] Decidir si se agregan genéricos complementarios que ya están descargados (tequila, otros licores, agua embotellada, pollos rostizados, televisión de paga).
-- [x] Robustez (`docs/robustez.md`): placebo en 2025, bases cortas, triple diferencia, sin vecinas ni frontera, tendencias lineales, final dentro de "durante" y control con ciudades menos ruidosas.
-- [x] Borrador del reporte (`docs/reporte/reporte.pdf`, 5 páginas).
-- [ ] Completar en el reporte lo marcado en rojo: revisión del equipo y contribución de cada miembro.
-- [x] Repositorio en GitHub (privado) con invitaciones a `aguilares26` y `juanmaldonado1902`.
+Todo lo que aparece en el reporte (`docs/reporte/reporte.pdf`) se replica con los scripts de `code/`:
+- estimación principal y estudio de evento (`04`);
+- análisis exploratorio (`03b`, `05b`);
+- robustez (`07` y `06`);
+- segunda fuente PROFECO (`05`, `06`);
+- prueba nacional (`08`);
+- figuras y tablas del reporte (`09`).
+
+El análisis de turistas con DataTur (`10`, `11`) está en el repositorio, pero no en el reporte.
+
+**Extensiones posibles que no se hicieron:**
+- usar los ponderadores del INPC 2024 para traducir el efecto a gasto de los hogares;
+- agregar a la estimación principal otros genéricos complementarios que ya están descargados (tequila, otros licores, agua embotellada, pollos rostizados, televisión de paga), que hoy solo se usan en la prueba nacional.
 
 ## Uso de IA
 
-Se usó Claude (Anthropic) para ubicar las fuentes de datos (INEGI y PROFECO), escribir
-los scripts de descarga, limpieza y estimación, y proponer el diseño y la inferencia. El equipo revisó y validó cada paso.
+Usamos Claude (Anthropic), a través de Claude Code, para:
+- ubicar las fuentes de datos (INEGI, PROFECO y DataTur);
+- escribir el código en Python de descarga, limpieza, estimación, tablas y gráficas;
+- proponer el diseño y las pruebas de robustez;
+- redactar un primer borrador del reporte y revisarlo (cumplimiento de la consigna, claridad y consistencia de las cifras).
+
+El equipo dirigió y revisó el trabajo y decidió qué correcciones aplicar. Las tablas del reporte se generan desde el código, no a mano.

@@ -60,8 +60,9 @@ def fig_estudio_evento():
         ax.set_xticklabels([f"{MESES[d.month - 1]} {d:%y}" for d in ticks])
         estilo(ax)
     axes[0].set_ylabel("% vs. 2Q may 2026", fontsize=8, color=TEXTO2)
-    axes[0].annotate("Mundial", (pd.Timestamp("2026-06-03"), 1), xycoords=("data", "axes fraction"),
-                     fontsize=7.5, color=TEXTO2, va="top", ha="right", rotation=90)
+    for ax in axes:
+        ax.annotate("Mundial", (pd.Timestamp("2026-06-03"), 1), xycoords=("data", "axes fraction"),
+                    fontsize=7.5, color=TEXTO2, va="top", ha="right", rotation=90)
     fig.tight_layout(w_pad=1.2)
     fig.savefig(C.FIG / "rep_estudio_evento.png", dpi=250)
     plt.close(fig)
@@ -170,7 +171,6 @@ def tabla2():
     rob = pd.read_csv(C.TAB / "tab_robustez.csv")
     gen = pd.read_csv(C.TAB / "tab_did_por_generico.csv", dtype={"generico_cod": str})
     dist = pd.read_csv(C.TAB / "profeco_heterogeneidad_distancia.csv")
-    unif = pd.read_csv(C.TAB / "profeco_eda_precios_uniformes.csv")
 
     def con_ic(r, dimension, etiqueta, efecto="beta", p="p_permutacion"):
         return fila(dimension, etiqueta, num(r[efecto]), ic(r.ic95_inf, r.ic95_sup), f"{r[p]:.2f}")
@@ -178,31 +178,30 @@ def tabla2():
     principal = rob[rob.prueba.str.startswith("Principal")].set_index("grupo")
     durante = inpc[inpc.coeficiente.str.startswith("Durante")].set_index("especificacion")
     g = gen[gen.coeficiente == "beta_durante"].set_index("generico_cod")
-    servicios = [("219", "Estacionamiento"), ("222", "Autobús foráneo"),
-                 ("246", "Servicios recreativos y centros nocturnos"), ("268", "Restaurantes"),
-                 ("265", "Loncherías, fondas y taquerías")]
+    # Los 8 servicios del grupo, de mayor a menor efecto (incluido el avión, que es muy ruidoso).
+    nombres = {"227": "Transporte aéreo", "219": "Estacionamiento", "222": "Autobús foráneo",
+               "246": "Servicios recreativos y centros nocturnos", "266": "Pizzas",
+               "265": "Loncherías, fondas y taquerías", "268": "Restaurantes", "225": "Taxi"}
+    servicios = sorted(nombres.items(), key=lambda kv: -g.loc[kv[0], "beta"])
     sedes = [("Solo Guadalajara", "Guadalajara"), ("Solo Monterrey", "Monterrey"), ("Solo CDMX", "CDMX")]
     cerca = dist[(dist.conjunto == "Bebidas, botanas y comida") & (dist.cerca_de == "Estadio o Fan Fest")].iloc[0]
-    prima = unif[(unif.medida == "Prima de las sedes (%, mediana)") & (unif.conjunto == "Complementarios")].valor.iloc[0]
 
     lineas = [
         r"\begin{tabular}{@{}llrcr@{}}",
         r"\toprule",
         r"Dimensión & Grupo & Efecto & IC 95\% & $p$ \\",
         r"\midrule",
-        con_ic(principal.loc["Servicios sin transporte aéreo"], "Tipo de producto (INPC)", "Servicios sin transporte aéreo"),
-        con_ic(durante.loc["Bienes comerciables"], "", "Bienes comerciables"),
+        # Servicios y bienes comerciables completos ya están en la Tabla 1.
+        con_ic(principal.loc["Servicios sin transporte aéreo"], "Servicios (INPC)", "Sin transporte aéreo"),
     ]
     for i, (cod, nombre) in enumerate(servicios):
         lineas.append(con_ic(g.loc[cod], "Servicios por producto (INPC)" if i == 0 else "", nombre))
+    for i, (espec, nombre) in enumerate(sedes):
+        lineas.append(con_ic(durante.loc[espec], "Sede (INPC, complementarios)" if i == 0 else "", nombre))
     lineas += [
-        fila("Sede (INPC, complementarios)", " / ".join(n for _, n in sedes),
-             " / ".join(num(durante.loc[e].beta) for e, _ in sedes), "",
-             " / ".join(f"{durante.loc[e].p_permutacion:.2f}" for e, _ in sedes)),
         fila("Cercanía (PROFECO, bienes)", r"A $\le$5 km del estadio o Fan Fest, menos el resto",
              num(cerca.efecto_cerca_menos_lejos), "", f"{cerca.p_permutacion:.2f}"),
-        fila("Mecanismo (PROFECO)", r"Precio sede $-$ resto, misma cadena y producto",
-             f"mediana {abs(prima):.1f}" if abs(prima) < 0.05 else f"mediana {num(prima)}", "", ""),
+        # El mecanismo (precio sede − resto dentro de la cadena) está en la Figura 3.
         r"\bottomrule",
         r"\end{tabular}",
     ]

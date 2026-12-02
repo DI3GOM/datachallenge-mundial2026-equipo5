@@ -177,11 +177,11 @@ def verificar_principal(tab):
 
 def fig_robustez(tab):
     paneles = ["Servicios", "Bienes comerciables", "Placebo"]
-    titulos = {"Servicios": "Servicios\n(comida fuera de casa y transporte)",
-               "Bienes comerciables": "Bienes comerciables\n(bebidas, botanas, equipo)",
-               "Placebo": "Placebo\n(sin relación con el futbol)"}
+    titulos = {"Servicios": "Servicios\n(comida y transporte)",
+               "Bienes comerciables": "Bienes comerciables\n(bebidas, botanas, TV)",
+               "Placebo": "Placebo\n(ajenos al futbol)"}
     pruebas = list(dict.fromkeys(tab.prueba))
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 5.4), sharey=True, sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(9.6, 4.4), sharey=True, sharex=True)
     y = np.arange(len(pruebas))[::-1]
     for ax, grupo in zip(axes, paneles):
         d = tab[tab.grupo == grupo].set_index("prueba").loc[pruebas]
@@ -192,23 +192,22 @@ def fig_robustez(tab):
                     solid_capstyle="round")
             ax.scatter(r.beta, yi, s=34, color=color, zorder=3, edgecolor="white", linewidth=0.8)
             ax.text(r.ic95_sup + 0.15, yi, f"p={r.p_permutacion:.2f}", va="center",
-                    fontsize=7, color=est.TEXTO2)
+                    fontsize=8.5, color=est.TEXTO2)
         ax.axhspan(y[0] - 0.5, y[0] + 0.5, color=est.FRANJA, lw=0, zorder=0)
         # Separadores entre bloques: diseño, grupo de control, placebos, triple diferencia.
         for i, prueba in enumerate(pruebas[1:], start=1):
             if prueba.startswith(("Control sin", "Placebo: Mundial falso en 2025 (base larga)",
                                   "Triple diferencia vs. 2020")):
                 ax.axhline(y[i] + 0.5, color="#c3c2b7", lw=0.6, ls=":")
-        ax.set_title(titulos[grupo], loc="left", fontsize=9.5, color=est.TEXTO)
+        ax.set_title(titulos[grupo], loc="left", fontsize=10, color=est.TEXTO)
         est.estilo(ax)
         ax.grid(axis="y", visible=False)
         ax.grid(axis="x", color="#ecebe7", lw=0.8)
-        ax.set_xlabel("β (%, sedes − no sedes)", fontsize=8.5, color=est.TEXTO2)
+        ax.set_xlabel("β (%, sedes − no sedes)", fontsize=9, color=est.TEXTO2)
     axes[0].set_yticks(y)
-    axes[0].set_yticklabels(pruebas, fontsize=8.5)
-    fig.suptitle("Robustez del efecto durante las quincenas con partidos (INPC)\n"
-                 "Punto: β; línea: IC 95% por permutación (Conley–Taber); p: permutación de Fisher",
-                 fontsize=11, color=est.TEXTO, x=0.01, ha="left")
+    axes[0].set_yticklabels(pruebas, fontsize=9.5)
+    # Sin título: la figura va en el reporte (máx. 5 páginas) y el pie de figura lo explica.
+    # Punto: β; línea: IC 95% de Conley y Taber; p: permutación de Fisher.
     fig.tight_layout()
     fig.savefig(C.FIG / "fig_robustez.png", dpi=200)
     plt.close(fig)

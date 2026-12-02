@@ -51,16 +51,17 @@ Para que eso funcione, los datos tienen que permitir comprobar cinco cosas:
 
 - **Historia larga:** el análisis exploratorio mostró que, en los 8 años previos, los servicios de las sedes *siempre* se quedan atrás en junio–julio (en promedio −0.7 puntos). En 2026 fue el único año en que subieron.
 - **Triple diferencia:** compara 2026 contra lo que pasa normalmente en esos meses. Da **+2.8% (IC 0.2 a 5.3; p = 0.03)**, con el placebo en cero.
+- **Cautela:** casi la mitad del 1.8% viene del transporte aéreo, que es muy volátil (sin él, 1.1%, p = 0.06). Además, el tamaño depende del periodo de comparación. Los servicios de las sedes estuvieron abajo de abril de 2025 a febrero de 2026 y volvieron a su nivel en marzo de 2026, antes del torneo. Contra marzo–mayo, el salto durante los partidos es de 0.6–0.8% (no significativo). El rango es de 0.6% a 2.8% según la base.
 
 **PROFECO: confirma, con más precisión, que los bienes no se movieron.**
 - Cerveza, refrescos, agua, botanas, licores y pollo rostizado: **+0.19%** (IC −0.44 a +0.75). El intervalo descarta alzas de más de ~0.8%.
 - Las tiendas a menos de 5 km del estadio o del Fan Fest tampoco suben más (−0.37%, p = 0.50).
 - Ninguna de las 14 variantes de robustez da un alza significativa.
 
-**PROFECO explica el porqué:**
+**PROFECO sugiere el porqué:**
 - Dentro de la misma cadena, producto y quincena, las sedes no son más caras que el resto del país (diferencia mediana 0.0%).
 - La cadena explica el doble de la dispersión del precio entre tiendas que la ciudad: 62% contra 31%.
-- El precio de los bienes empacados lo fija la cadena para una región, no la tienda según la demanda de su colonia.
+- Esto es consistente con que el precio de los bienes empacados lo fije la cadena para una región, no la tienda según la demanda de su colonia. Pero no es idéntico entre ciudades: solo 21% de las combinaciones cadena×producto tienen el mismo precio en todas.
 
 ## 4. La historia completa
 
@@ -70,12 +71,12 @@ La teoría dice que un choque de demanda temporal y local, como miles de aficion
 2. **El precio se fija localmente.** La fonda decide su precio; Walmart fija el suyo para una región.
 3. **El comprador busca poco.** Un visitante no compara precios como un residente.
 
-Los servicios (comida fuera de casa, estacionamiento, centros nocturnos, autobús foráneo) cumplen las tres. Los bienes empacados no cumplen ninguna. Los datos dicen exactamente eso:
+Los servicios (comida fuera de casa, estacionamiento, centros nocturnos, autobús foráneo) cumplen las tres. Los bienes empacados no cumplen ninguna. Los datos son consistentes con eso:
 
-- **INPC:** servicios +1.8% (+2.8% al quitar la estacionalidad propia de las sedes); bienes ≈ 0.
-- **PROFECO:** bienes ≈ 0 con intervalo angosto, también cerca del estadio, y con precios fijados por cadena.
+- **INPC:** servicios entre +0.6% y +2.8% según la base (evidencia moderada); bienes ≈ 0.
+- **PROFECO:** bienes ≈ 0 con intervalo angosto, también cerca del estadio, y sin prima de precio en las sedes dentro de la misma cadena.
 
-Esta es la **heterogeneidad justificada por teoría** que pide la consigna: comerciables contra no comerciables, con el mecanismo medido en los datos.
+Esta es la **heterogeneidad justificada por teoría** que pide la consigna: comerciables contra no comerciables, con un mecanismo consistente con los datos.
 
 ## 5. Cómo cada base resuelve las amenazas al diseño
 
@@ -87,7 +88,7 @@ Esta es la **heterogeneidad justificada por teoría** que pide la consigna: come
 | Aficionados en ciudades vecinas (contagio) | Vecinas con alza | Excluir vecinas (INPC) o incluirlas (PROFECO) | INPC servicios 1.83%; PROFECO 0.20% |
 | Cambio en qué tiendas o productos se miden | Composición distinta antes y después | PROFECO: mismo producto en la misma tienda | Bienes ≈ 0 |
 | El promedio de la ciudad diluye un efecto local | Alza solo cerca del estadio | PROFECO: distancia al estadio y al Fan Fest | Sin alza cerca, en bienes |
-| Anticipación (servicios suben desde marzo 2026) | Escalón antes del torneo | INPC: base corta contra base larga | Base corta +0.8%, larga +1.8% |
+| Anticipación (los servicios de las sedes vuelven a su nivel en marzo 2026) | Cambio antes del torneo | INPC: base corta contra base larga | Base corta +0.8%, larga +1.8% |
 | Solo 3 sedes | Errores agrupados poco confiables | Permutación y Conley–Taber en ambas | p-valores honestos (~0.03–0.4) |
 | Efecto en todo el país, que la diferencia en diferencias no ve | Alza nacional fuera de la temporada normal | Prueba nacional: 2026 contra 2018–2025 (INPC) y contra 2025 (PROFECO) ([`prueba_nacional.md`](prueba_nacional.md)) | Sin alza nacional en complementarios; los licores bajan ~3% en las dos bases |
 
@@ -117,6 +118,6 @@ Con solo 3 sedes, cada base detecta efectos de distinto tamaño. Es el efecto qu
 
 ## 8. Resumen en una frase
 
-- El INPC nos dice **qué** subió: los servicios locales, ~2–3% al descontar la estacionalidad propia de las sedes.
-- PROFECO nos dice **qué no subió y por qué**: los bienes de tienda no se movieron, ni cerca del estadio, porque sus precios los fijan cadenas que cobran lo mismo en las sedes que en el resto de su región.
+- El INPC nos dice **qué** subió, con evidencia moderada: los servicios locales, entre 0.6% y 2.8% según la base de comparación.
+- PROFECO nos dice **qué no subió**: los bienes de tienda no se movieron, ni cerca del estadio. Eso es consistente con que las cadenas cobren lo mismo en las sedes que en el resto de su región.
 - La prueba nacional confirma que tampoco subieron en el resto del país. Si acaso bajaron, sobre todo los licores.

@@ -11,12 +11,14 @@
 \usepackage{amsmath,booktabs,graphicx,tabularx,xcolor,enumitem,caption,float}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../../output/figures/}}
-\setlength{\parskip}{2pt}
+\setlength{\parskip}{1pt}
 \setlength{\parindent}{0pt}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \setlist{nosep,leftmargin=1.2em}
 \captionsetup{font=small,labelfont=bf,skip=3pt}
-\newcommand{\seccion}[1]{\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
+\newcommand{\seccion}[1]{\vspace{3pt}{\large\bfseries #1}\par\vspace{1pt}}
+\spanishplainpercent % "1.8%" y "(%)" sin espacio antes del signo
+\hyphenation{PROFECO DataTur}
 \newcommand{\repo}[1]{\href{https://github.com/DI3GOM/datachallenge-mundial2026-equipo5/blob/master/#1}{\texttt{#1}}}
 
 \begin{document}
@@ -42,42 +44,41 @@ complementarios en las 3 sedes contra cuánto cambiaron en las otras 52 ciudades
 hubo partidos (\emph{diferencia en diferencias}). Si sin Mundial los dos grupos se hubieran movido
 igual, la diferencia entre los dos cambios es el efecto del Mundial. Como solo hay 3 sedes, para
 saber si el resultado puede ser casualidad repetimos el cálculo fingiendo que las sedes eran otras
-3 ciudades, en las 26,235 combinaciones posibles. Con PROFECO comparamos además el mismo producto
-en la misma tienda.
+3 ciudades (26,235 combinaciones). Con PROFECO comparamos además el mismo producto en la misma tienda.
 
 \textbf{Resultados principales.} El \emph{$p$} dice qué tan probable es ver un efecto así de grande
 solo por casualidad, si el Mundial no hubiera hecho nada. Si $p<0.05$, el resultado es
 \emph{significativo}; ``Casi'' quiere decir $p$ entre 0.05 y 0.10.
 \begin{center}
-\footnotesize\setlength{\tabcolsep}{4pt}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
 \input{../../output/tables/rep_tabla0_significancia.tex}
 \end{center}
 \vspace{-6pt}
 \begin{enumerate}
 \item \textbf{Los servicios de las sedes terminaron más caros, pero el alza empezó antes del
   torneo.} Frente a enero 2025--mayo 2026 suben 1.8\% (casi significativo) y, al descontar el verano
-  de las sedes, 2.8\% (significativo). Pero casi todo ese aumento ocurrió en marzo de 2026: durante
+  de las sedes, 2.8\% (significativo). Pero más de la mitad de ese aumento ocurrió en marzo de 2026: durante
   los partidos, el salto fue de solo 0.8\% (no significativo) y vino casi todo del avión. Por
   ciudad, Guadalajara es significativa, Monterrey casi y CDMX no.
-\item \textbf{Los bienes no subieron.} Ninguna prueba con bebidas, botanas o pantallas es
-  significativa. PROFECO descarta alzas mayores a 0.8\%, también cerca de los estadios, y muestra
-  que las cadenas cobran lo mismo en las sedes que en el resto del país.
-\item \textbf{No hubo un alza en todo el país.} Lo único significativo fue una baja de los licores.
+\item \textbf{Los bienes no subieron.} Ninguna prueba muestra un alza significativa en bebidas,
+  botanas o pantallas. En las sedes, PROFECO descarta alzas mayores a 0.8\%; cerca de los estadios
+  tampoco suben, y las cadenas cobran lo mismo en las sedes que en el resto del país.
+\item \textbf{Tampoco hubo un alza a nivel nacional.} Lo único significativo fue una baja de los licores.
 \end{enumerate}
 
 \textbf{Conclusión.} El Mundial no subió los precios de los bienes que se venden en tiendas. En
-servicios hay evidencia moderada de un alza de 0.6\% a 2.8\%, sobre todo en Guadalajara y Monterrey:
-es significativa al descontar el verano y en Guadalajara, pero no contra marzo--mayo de 2026, porque
+servicios hay evidencia moderada de un alza de 0.6\% a 2.8\% según la base, sobre todo en Guadalajara
+y Monterrey: es significativa al descontar el verano y en Guadalajara, pero no contra marzo--mayo de 2026, porque
 el alza empezó en marzo. No sabemos si eso fue anticipación al Mundial u otra causa. Con tantas
-pruebas, alguna puede salir significativa por casualidad, así que nos fijamos en el patrón y no en
-un solo número. Además, los datos promedian toda la ciudad y la quincena: junto a los estadios el
-alza pudo ser mayor.
+pruebas, alguna puede salir significativa por casualidad: importa el patrón, no un solo número. Los
+datos promedian toda la ciudad y la quincena; junto a los estadios el alza pudo ser mayor.
 
 \textbf{Palabras que usamos.} \emph{Sede:} CDMX, Guadalajara o Monterrey. \emph{Control:} las
 ciudades sin partidos. \emph{Genérico:} un producto del INPC (p.\ ej., ``cerveza''). \emph{1Q y 2Q:}
 primera y segunda quincena del mes. \emph{Base:} el periodo antes del torneo contra el que
 comparamos (larga: enero 2025 a mayo 2026; corta: marzo a mayo 2026). \emph{IC 95\%:} rango de
 valores del efecto compatibles con los datos; si no incluye el 0, el resultado suele ser significativo.
+\emph{Comerciables:} bienes que se pueden traer de otra ciudad (bebidas, botanas, pantallas).
 
 \newpage
 \seccion{(a) Pregunta}
@@ -107,6 +108,8 @@ Limitaciones & Promedia toda la zona metropolitana; es un índice, no un precio;
 \end{tabularx}
 \end{center}
 \vspace{-6pt}
+\textbf{Tercera fuente, solo para medir visitantes:} DataTur (Sectur), ocupación hotelera y llegada de
+turistas residentes y no residentes por ciudad y semana, 2023--2026, que reportan los hoteles.
 
 \seccion{(c) Ecuación}
 Usamos $y_{cjt} = 100\cdot\ln(\text{índice})$ del genérico $j$ en la ciudad $c$ y la quincena $t$.
@@ -118,7 +121,7 @@ y_{cjt} = \alpha_{cj} + \delta_{jt} + \beta\,(\text{Sede}_c \times \text{Mundial
 \item $\alpha_{cj}$ (ciudad$\times$genérico): el nivel propio de cada producto en cada ciudad
   (el estacionamiento es más caro en CDMX). Así comparamos cambios, no niveles.
 \item $\delta_{jt}$ (genérico$\times$quincena): lo que le pasa a cada producto en todo el país:
-  inflación, el IEPS a refrescos de enero de 2026, vacaciones.
+  inflación, el aumento del impuesto (IEPS) a refrescos de enero de 2026, vacaciones.
 \item $\text{Sede}_c = 1$ en CDMX, Guadalajara y Monterrey. $\text{Mundial}_t = 1$ en la 1Q y 2Q de
   junio y la 1Q de julio de 2026, las quincenas con los 13 partidos en México (el último fue el 5
   de julio). $\text{Después}_t = 1$ de la 2Q de julio a la 2Q de octubre de 2026.
@@ -153,7 +156,7 @@ promediado por ciudad. Todo esto, paso a paso y con ejemplos, está en \repo{doc
 \seccion{(d) Resultados principales}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.83\textwidth]{rep_estudio_evento.png}
+\includegraphics[width=0.80\textwidth]{rep_estudio_evento.png}
 \caption{Estudio de evento (INPC). Cada punto es la diferencia de precio entre sedes y no sedes en esa
 quincena, menos la misma diferencia en la 2Q de mayo de 2026 (que vale 0). Por ejemplo, $-2$ quiere
 decir que, frente a mayo, las sedes estaban 2\% más baratas que el resto del país. Línea punteada:
@@ -162,6 +165,7 @@ promedio de la base (ene 2025--may 2026). Línea negra corta: promedio de las 3 
 \end{figure}
 \begin{table}[H]
 \centering\footnotesize
+\renewcommand{\arraystretch}{0.95}
 \caption{Efecto del Mundial sobre los precios en las sedes (\%). IC 95\% de Conley y Taber; $p$ por
 permutación. INPC: base ene 2025--may 2026, 52 ciudades de control y $\gamma$ de la 2Q jul a la 2Q oct.
 PROFECO: base mayo de 2026, 29 ciudades de control y $\gamma$ solo en la 2Q jul (no hay datos después).
@@ -178,16 +182,17 @@ $\beta = 0.62 - (-1.18) = 1.80$ junta dos cosas: la subida de marzo y un salto c
 partidos. Contra marzo--mayo, ese salto es de 0.8\% (unos 2 meses de inflación normal).
 
 \textbf{Qué tan generalizable es.} $\beta$ es el promedio en tres ciudades grandes que ya recibían
-turismo, medido en toda la ciudad; diluye un efecto mayor junto a los estadios. Sirve para
-megaeventos en ciudades grandes, no para ciudades pequeñas ni para bienes de cadenas nacionales.
+turismo, medido en toda la ciudad; si junto a los estadios el efecto fue mayor, este promedio lo
+diluye. Sirve para megaeventos en ciudades grandes, no para ciudades pequeñas.
 
 \seccion{(e) Supuestos, en este contexto}
 \begin{enumerate}
 \item \textbf{Sin Mundial, los precios de las sedes habrían cambiado igual que en las otras 52
   ciudades.} Antes del torneo, la prueba conjunta de diferencias no es significativa ($p=0.37$ en
-  servicios, 0.39 en bienes, 0.94 en placebos), aunque con 3 sedes tiene poco poder. \textbf{La amenaza principal es el verano}: en
-  2018--2025, los servicios de las sedes \emph{siempre} se quedaron atrás en junio--julio ($-0.7$
-  puntos en promedio), porque en verano suben más en destinos de playa. Si eso pasó en 2026, $\beta$
+  servicios, 0.39 en bienes, 0.94 en placebos), aunque con 3 sedes esta prueba solo detecta
+  diferencias grandes. \textbf{La amenaza principal es el verano}: en
+  2018--2025, los servicios de las sedes \emph{siempre} se quedaron atrás en junio--julio ($-0.7\%$
+  en promedio), probablemente porque en verano los precios suben más en destinos de playa. Si eso pasó en 2026, $\beta$
   \emph{subestima} el efecto. Por eso hacemos la triple diferencia (sección f).
 \item \textbf{Anticipación.} Las fechas se conocían desde años antes, así que los negocios podían
   subir precios antes del torneo. La subida de marzo de 2026 podría ser eso, pero los datos no
@@ -207,20 +212,23 @@ megaeventos en ciudades grandes, no para ciudades pequeñas ni para bienes de ca
 \includegraphics[width=0.71\textwidth]{fig_robustez.png}
 \caption{Robustez de $\beta$ (INPC). Cada fila repite el cálculo cambiando una sola cosa respecto a
 la fila sombreada (la principal). Punto: $\beta$; línea: IC 95\%; número: $p$ de la permutación, en
-negritas si es menor a 0.05 (significativo). Hay
-dos tipos de placebo: el panel de la derecha usa productos ajenos al futbol, y las filas ``Mundial
-falso en 2025'' usan los mismos productos en un año sin torneo. Ambos deberían dar cerca de 0.}
+negritas si es menor a 0.05 (significativo). Hay dos placebos: el panel de la derecha (productos ajenos
+al futbol; deberían dar $\approx 0$) y las filas ``Mundial falso en 2025'' (mismos productos en un año sin
+torneo; con base larga deben salir negativas si las sedes se quedan atrás cada verano). ``Frontera
+norte'': ciudades con IVA y salario mínimo propios.}
 \end{figure}
-\textbf{Robustez.} Nuestra prueba principal es la \textbf{triple diferencia}: el cambio de 2026 menos
-el cambio promedio de los mismos meses en 2020--2025. La elegimos porque responde a la amenaza que
-encontramos: las sedes se quedan atrás cada verano. El ``Mundial falso'' de 2025 lo confirma: con la
+\textbf{Robustez.} Nuestra prueba de robustez clave es la \textbf{triple diferencia}: el cambio de 2026 menos
+el cambio promedio de los mismos meses en 2020--2025. Responde a la amenaza que encontramos: las
+sedes se quedan atrás cada verano. El ``Mundial falso'' de 2025 lo confirma: con la
 base larga da $-1.9\%$ ($p=0.09$). Con la base larga, la triple diferencia da \textbf{+2.8\%} en
 servicios ($p=0.03$, \textbf{significativo}; sin avión, 1.5\%, $p=0.048$, también significativo) y
 0.1\% en placebos. Con la base corta da 1.4\% ($p=0.13$, no significativo; sin avión, 0.5\%). Las demás
-filas dan entre 1.6\% y 1.9\% y ninguna es significativa (la tendencia lineal queda en el límite,
-$p=0.051$). En resumen, en servicios el efecto va de 0.6\% a 2.8\%: en la Figura 2 solo la triple
-diferencia con base larga es significativa, y contra marzo--mayo ninguna prueba lo es. Con PROFECO, ninguna de 14 variantes da un alza en bienes. La
-\textbf{prueba nacional} (2026 contra 2018--2025 sin 2020) no encuentra un alza en todo el país.
+variantes con base larga dan entre 1.6\% y 1.9\%; con base corta, 0.8\%, y con solo mayo, 0.6\%. Ninguna
+es significativa (la tendencia lineal queda en el límite, $p=0.051$). En resumen, en servicios el
+efecto va de 0.6\% a 2.8\% según la base, y contra marzo--mayo ninguna prueba es significativa. Sin avión, también es significativo con las
+26 ciudades de control menos ruidosas (1.3\%, $p=0.042$). Con PROFECO, ninguna de 14 variantes da un
+alza en bienes. La \textbf{prueba nacional} (2026 contra 2018--2025 sin 2020) tampoco encuentra un alza
+a nivel nacional; solo una baja de los licores.
 
 \textbf{Heterogeneidad (por qué esperarla).} Un aumento de demanda local y de pocas semanas sube el
 precio cuando (i) la oferta no puede crecer rápido, (ii) el precio se decide en el lugar y (iii) el
@@ -234,48 +242,48 @@ ruidoso), estacionamiento, autobús y centros nocturnos; restaurantes, fondas y 
 significativo solo, y contra marzo--mayo todos quedan abajo de 1\%, salvo el avión. Estacionamiento y centros nocturnos subieron desde marzo y no bajaron después del
 torneo (estacionamiento, $\gamma = 4.8\%$, $p=0.07$, casi significativo). Por sede, el alza está en
 Guadalajara (significativa) y Monterrey (casi) y no en CDMX, como predice la teoría; ahí también subió la ocupación hotelera durante el
-torneo (5 a 6 puntos, contra $-0.6$ en CDMX, aunque sin significancia; datos de DataTur). En bienes, PROFECO (Figura 3)
+torneo (5 a 6 puntos frente a marzo--mayo, contra $-0.6$ en CDMX; no significativo, y frente a solo mayo
+desaparece; datos de DataTur). En bienes, PROFECO (Figura 3)
 muestra que ningún grupo sube en las sedes y que, dentro de la misma cadena y producto, las sedes
 cobran lo mismo que el resto del país: la cadena fija el precio.
 
 \begin{table}[!t]
 \centering\footnotesize
-\caption{Heterogeneidad del efecto durante el Mundial (\%). IC 95\% de Conley y Taber; $p$ por
-permutación. Con una sola sede, el $p$ compara a esa sede con cada una de las 53 ciudades. La fila de
-PROFECO no tiene IC: su $p$ sale de cambiar al azar qué tiendas están ``cerca''. En negritas, $p<0.05$
-(significativo).}
+\renewcommand{\arraystretch}{0.95}
+\caption{Heterogeneidad del efecto (\%). IC 95\% de Conley y Taber; $p$ por permutación. Por sede, el
+$p$ la compara con las 53 ciudades. La fila de PROFECO no tiene IC (su $p$ reasigna al azar qué tiendas
+están ``cerca''). Negritas: $p<0.05$ (significativo).}
 \input{../../output/tables/rep_tabla2_heterogeneidad.tex}
 \end{table}
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.72\textwidth]{rep_profeco.png}
+\includegraphics[width=0.69\textwidth]{rep_profeco.png}
 \caption{PROFECO, mismo producto en la misma tienda. Izquierda: $\beta$ por grupo de productos (mayo
 contra 1Q jun--1Q jul 2026) e IC 95\%. Derecha: para cada cadena, producto complementario y quincena
 de 2026 antes del torneo, precio en tiendas de las sedes menos precio en tiendas de control (\%). La
-barra en 0 (de $-0.5\%$ a $0.5\%$) es la más alta: muchas veces la cadena cobra lo mismo. Las barras
-de los extremos juntan diferencias de 15\% o más.}
+barra en 0 es la más alta: muchas veces la cadena cobra lo mismo; las de los extremos juntan
+diferencias de 15\% o más.}
 \end{figure}
 
 \seccion{(g) Conclusiones}
-Nuestra métrica dice que el Mundial no encareció los bienes que se consumen con el futbol, ni en
-las sedes, ni cerca de los estadios, ni en el resto del país: ninguna prueba en bienes es
-significativa. En servicios hay evidencia moderada de un alza de 0.6\% a 2.8\%, concentrada en
-Guadalajara y Monterrey y en servicios con lugares limitados. Solo es significativa al descontar el
-verano (triple diferencia) y en Guadalajara; contra marzo--mayo de 2026 nada lo es, porque el alza
+Según nuestra métrica, el Mundial no encareció los bienes que se consumen con el futbol, ni en
+las sedes, ni cerca de los estadios, ni en el resto del país: ninguna prueba muestra un alza
+significativa en bienes (solo una baja nacional de licores). En servicios hay
+evidencia moderada de un alza de 0.6\% a 2.8\% según la base, concentrada en Guadalajara y Monterrey y
+en servicios con lugares limitados. Es significativa al descontar el verano (triple diferencia), en
+Guadalajara y, sin avión, con las ciudades de control menos ruidosas; contra marzo--mayo nada lo es, porque el alza
 empezó en marzo y durante los partidos el salto fue chico y casi todo del avión.
-\textbf{Fortalezas:} dos fuentes que coinciden en bienes; inferencia correcta para 3 sedes;
+\textbf{Fortalezas:} dos fuentes que coinciden en bienes; inferencia válida con 3 sedes;
 placebos de producto y de año; triple diferencia contra el verano; un mecanismo consistente.
-\textbf{Limitaciones:} con 3 sedes el efecto en servicios es impreciso (solo detectamos alzas de
-${\sim}3\%$) y su tamaño depende de la base; no podemos saber si la subida de marzo fue por el
+\textbf{Limitaciones:} con 3 sedes el efecto en servicios es impreciso (solo podríamos detectar alzas de
+${\sim}3\%$ o más) y su tamaño depende de la base; no sabemos si la subida de marzo fue por el
 Mundial; los datos promedian toda la ciudad y la quincena; no hay ventas ni precios en los
-estadios; PROFECO tiene pocas tiendas en Guadalajara y Monterrey.
+estadios; PROFECO tiene pocas tiendas fuera de CDMX.
 
 \seccion{(h) Uso de IA y contribución de cada miembro}
-\textbf{Uso de IA.} Usamos Claude (Anthropic), con Claude Code, para ubicar los datos (INEGI,
-PROFECO y DataTur), escribir el código en Python (descarga, limpieza, estimación, tablas y
-gráficas), proponer el diseño y las pruebas, y redactar y revisar el borrador. El equipo dirigió y revisó el trabajo: cuestionó si los datos bastaban y cómo separar a
+\textbf{Uso de IA.} Usamos Claude Code (Anthropic) para ubicar los datos (INEGI, PROFECO y
+DataTur), escribir el código en Python (de la descarga a las tablas y gráficas), proponer el diseño y las pruebas, y redactar y revisar el borrador. El equipo dirigió y revisó el trabajo: cuestionó si los datos bastaban y cómo separar a
 turistas de residentes (de ahí la prueba nacional y DataTur) y decidió qué correcciones aplicar.
-
 \textbf{Contribuciones.} Diego Méndez, André Herrera y Luis Victoria contribuimos por igual, juntos en todas las etapas y
 desde una misma computadora (por eso el repositorio es de una sola cuenta). Nadie acepta deducción.
 

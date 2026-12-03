@@ -1,12 +1,14 @@
 """Paso 9. Figuras y tablas del reporte (docs/reporte/reporte.tex, máximo 5 páginas).
 
-Lee las tablas que ya generaron los scripts 04 a 07 y escribe
+Lee las tablas que ya generaron los scripts 04 a 08 y escribe
   - una versión compacta del estudio de evento, con la cuenta de β en cada panel,
   - la figura de PROFECO, y
-  - las dos tablas del reporte en LaTeX, que reporte.tex incluye con \\input.
-Solo la Tabla 2 recalcula algo: los efectos de los servicios con la base corta y por sede,
-con las mismas funciones de 04_estimacion.py y 07_robustez.py (y comprueba que la base larga
-reproduce 04). Así las cifras de las tablas del reporte salen directamente del código.
+  - las tres tablas del reporte en LaTeX (Tabla 0 de la página 1, Tablas 1 y 2), que
+    reporte.tex incluye con \\input.
+Dos cosas se recalculan: la Tabla 2 (efectos de los servicios con la base corta y por sede,
+con las mismas funciones de 04_estimacion.py y 07_robustez.py; comprueba que la base larga
+reproduce 04) y la figura de PROFECO (desde el parquet, con las funciones de
+05b_profeco_eda.py). Así las cifras del reporte salen directamente del código.
 
 Salidas:
   output/figures/rep_estudio_evento.png   estudio de evento del INPC en una fila
@@ -17,7 +19,8 @@ Salidas:
   output/tables/rep_heterogeneidad_servicios.csv  los números de la Tabla 2 (servicios)
 
 Uso:  .venv/bin/python code/09_figuras_reporte.py
-      (después de 04_estimacion.py, 05b_profeco_eda.py, 06_profeco_estimacion.py y 07_robustez.py)
+      (después de 04_estimacion.py, 05b_profeco_eda.py, 06_profeco_estimacion.py,
+      07_robustez.py y 08_prueba_nacional.py)
 """
 import importlib
 
@@ -143,9 +146,10 @@ def fila(*celdas):
 def p_txt(p):
     """p con 2 decimales, en negritas si es menor a 0.05 (significativo al 5%).
 
-    Si 2 decimales lo redondean a 0.05 siendo menor, se usan 3 para no confundir."""
+    Si con 2 decimales queda justo en un umbral (0.05 o 0.10), se usan 3 para que se vea de qué
+    lado cae (p. ej., 0.097 es "Casi" y 0.048 es "Sí")."""
     s = f"{p:.2f}"
-    if p < 0.05 and s == "0.05":
+    if s in ("0.05", "0.10"):
         s = f"{p:.3f}"
     return rf"\textbf{{{s}}}" if p < 0.05 else s
 
@@ -262,7 +266,7 @@ def tabla2():
         r"\cmidrule(lr){2-4}\cmidrule(l){5-6}",
         r"Grupo & Efecto & IC 95\% & $p$ & Efecto & $p$ \\",
         r"\midrule",
-        bloque("INPC, servicios: los 7 sin transporte aéreo y cada uno por separado"),
+        bloque("INPC, servicios: los 7 sin transporte aéreo, y cada uno de los 8 por separado"),
         fila_het(het[het.bloque == "sin_avion"].iloc[0]),
         *[fila_het(r) for _, r in productos.iterrows()],
         bloque("INPC, servicios sin transporte aéreo, cada sede contra las 52 ciudades"),
@@ -320,7 +324,7 @@ def tabla0():
         f("CDMX, sin avión (contra ene 2025--may 2026)", *larga("CDMX")),
         bloque("Bienes y placebos"),
         f("Bienes comerciables (INPC)", *de(dur.loc["Bienes comerciables"])),
-        f("Bebidas, botanas y comida (PROFECO)", beb.beta, beb.ic95_inf, beb.ic95_sup, beb.p_permutacion),
+        f("Cerveza, refrescos, agua, botanas, licores y pollo (PROFECO)", beb.beta, beb.ic95_inf, beb.ic95_sup, beb.p_permutacion),
         f("Placebo: productos ajenos al futbol (INPC)", *de(dur.loc["Placebo"]), nota="(se esperaba)"),
         f("Licores en todo el país (PROFECO, 2026 contra 2025)", licores.dif_vs_placebo, np.nan, np.nan,
           licores.p_permutacion, nota="(bajaron)"),

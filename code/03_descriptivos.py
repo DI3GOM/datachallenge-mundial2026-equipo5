@@ -1,4 +1,6 @@
-"""Paso 3. Primera mirada a los datos (no es la estimación final).
+"""Paso 3. Primera mirada a los datos (no es la estimación final ni sale en el reporte).
+
+Entradas: data/clean/inpc_analisis.csv
 
 Salidas:
   output/figures/fig_descriptiva_complementarios.png
@@ -21,7 +23,7 @@ import pandas as pd
 
 from config import CLEAN, COMPLEMENTARIOS, FIG, PLACEBO, TAB
 
-PRE =[(2026, 3, 1), (2026, 3, 2), (2026, 4, 1), (2026, 4, 2), (2026, 5, 1), (2026, 5, 2)]
+PRE = [(2026, 3, 1), (2026, 3, 2), (2026, 4, 1), (2026, 4, 2), (2026, 5, 1), (2026, 5, 2)]
 COLORES = {"CDMX": "#1b6ca8", "Guadalajara": "#d1495b", "Monterrey": "#edae49"}
 
 

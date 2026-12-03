@@ -39,11 +39,11 @@ El script verifica que la fila "Principal" reproduzca `tab_did_principal.csv`. C
 
 | Prueba | β (%) | IC 95% | p |
 |---|---|---|---|
-| **Principal** | **1.80** | −0.35 a 3.83 | 0.10 |
+| **Principal** | **1.80** | −0.35 a 3.83 | 0.097 |
 | Base corta: mar–may 2026 | 0.82 | −0.70 a 2.28 | 0.27 |
 | Base de un mes: mayo 2026 | 0.58 | −0.71 a 2.00 | 0.41 |
 | Durante incluye la 2Q jul | 1.62 | −0.34 a 3.55 | 0.11 |
-| Tendencia lineal por ciudad×genérico | 1.85 | 0.08 a 3.74 | 0.05 |
+| Tendencia lineal por ciudad×genérico | 1.85 | 0.08 a 3.74 | 0.051 |
 | Control sin vecinas ni frontera norte | 1.83 | −0.53 a 4.00 | 0.12 |
 | Control: 26 ciudades menos ruidosas | 1.66 | −0.73 a 3.83 | 0.16 |
 | Placebo: Mundial falso en 2025 (base larga) | −1.87 | −4.12 a 0.14 | 0.09 |
@@ -53,7 +53,7 @@ El script verifica que la fila "Principal" reproduzca `tab_did_principal.csv`. C
 
 Sin transporte aéreo, que es casi puro ruido:
 - Principal: 1.10% (p = 0.06).
-- Triple diferencia con base larga: 1.49% (p = 0.05).
+- Triple diferencia con base larga: **1.49% (p = 0.048, significativo)**.
 
 Bienes comerciables:
 - Van de −1.47% a +0.49%; ningún p-valor está por debajo de 0.12.

@@ -11,6 +11,9 @@ Revisa si la base sirve para la métrica y el diseño del proyecto:
      tienen una estacionalidad propia.
   5. Brecha de largo plazo entre sedes y no sedes, 2018–2026.
 
+Entradas: data/clean/inpc_analisis.csv, data/clean/inpc_ciudad_generico.parquet y los
+          CSV.gz crudos de data/raw/inpc_ciudad/ (para contar celdas faltantes y ceros)
+
 Salidas:
   output/tables/eda_cobertura.csv
   output/tables/eda_cambios_quincenales.csv

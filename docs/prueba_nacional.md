@@ -83,7 +83,7 @@ Tablas:
    - En PROFECO, con datos independientes, vinos y licores caen −3.7 pp frente a los placebos (p = 0.01).
    - Una explicación posible son las promociones de marcas y tiendas durante el torneo.
    - **Hay que tratarlo como hallazgo exploratorio:** se revisaron muchos genéricos y 9% tuvo |z| > 2 en 2026. Lo que lo hace creíble es que dos fuentes distintas coinciden.
-3. **Los servicios no se movieron a nivel nacional,** sin contar el avión. Entonces el alza en servicios de la diferencia en diferencias (+1.8%, o +2.8% en la triple diferencia) es un efecto **local**, de las sedes. No es un aumento de temporada en todo el país.
+3. **Los servicios no se movieron a nivel nacional,** sin contar el avión. Entonces, si el alza en servicios de la diferencia en diferencias es real (+1.8%, p = 0.097, casi significativa; +2.8%, p = 0.035, en la triple diferencia), es un efecto **local**, de las sedes. No es un aumento de temporada en todo el país.
 
 ## Limitaciones
 

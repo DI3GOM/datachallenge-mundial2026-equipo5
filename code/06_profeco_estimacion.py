@@ -17,6 +17,9 @@ Inferencia (Conley–Taber / permutación): a cada ciudad de control se le calcu
 "efecto" igual que a una sede (dejándola fuera del contrafactual). La distribución del
 promedio de 3 ciudades de control da el p-valor y el intervalo de confianza de β.
 
+Entradas: data/clean/profeco_precios.parquet, data/clean/profeco_tiendas.csv y
+          output/tables/profeco_eda_volatilidad_ciudades.csv (de 05b_profeco_eda.py)
+
 Salidas en output/tables/profeco_*.csv y output/figures/fig_profeco_*.png.
 
 Uso:  .venv/bin/python code/06_profeco_estimacion.py

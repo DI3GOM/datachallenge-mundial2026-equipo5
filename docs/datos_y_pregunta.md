@@ -25,8 +25,8 @@ Para que eso funcione, los datos tienen que permitir comprobar cinco cosas:
 | Lo que necesitamos | Para qué | INPC (INEGI) | PROFECO |
 |---|---|---|---|
 | Precio del mismo bien antes y durante el torneo, en las sedes | Medir el cambio | Sí, como índice | Sí, en pesos |
-| Muchas ciudades sin Mundial, medidas igual | Contrafactual e inferencia por permutación | 52 ciudades | 30 ciudades |
-| Frecuencia fina | El torneo duró 5 semanas | Quincenal | Quincenal, con huecos |
+| Muchas ciudades sin Mundial, medidas igual | Contrafactual e inferencia por permutación | 52 ciudades | 30 ciudades (29 con datos suficientes para estimar) |
+| Frecuencia fina | Los partidos en México abarcaron unas 4 semanas | Quincenal | Quincenal, con huecos |
 | Historia larga | Probar tendencias paralelas y estacionalidad | 2018–2026 (8 años) | Solo 2025–2026 |
 | Productos que deberían responder y productos que no | Heterogeneidad y placebos | 14 complementarios y 6 placebos | 9 grupos y 5 placebos |
 | **Servicios** (restaurantes, bares, transporte) | Es donde la teoría predice el efecto | **Sí** | **No** |
@@ -45,7 +45,7 @@ Para que eso funcione, los datos tienen que permitir comprobar cinco cosas:
 
 | Grupo | β durante el Mundial | IC 95% | p |
 |---|---|---|---|
-| Servicios: comida fuera de casa y transporte | +1.80% | −0.35 a 3.83 | 0.10 |
+| Servicios: comida fuera de casa y transporte | +1.80% | −0.35 a 3.83 | 0.097 |
 | Bienes comerciables: bebidas, botanas, equipo | −0.57% | −2.78 a 2.25 | 0.67 |
 | Placebo | +0.10% | −1.81 a 1.79 | 0.92 |
 
@@ -91,7 +91,7 @@ Esta es la **heterogeneidad justificada por teoría** que pide la consigna: come
 | El promedio de la ciudad diluye un efecto local | Alza solo cerca del estadio | PROFECO: distancia al estadio y al Fan Fest | Sin alza cerca, en bienes |
 | Anticipación (los servicios de las sedes vuelven a su nivel en marzo 2026) | Cambio antes del torneo | INPC: base corta contra base larga | Base corta +0.8% (casi todo avión), larga +1.8%; no se puede distinguir de otra causa local |
 | Solo 3 sedes | Errores agrupados poco confiables | Permutación y Conley–Taber en ambas | p-valores honestos (~0.03–0.4) |
-| Efecto en todo el país, que la diferencia en diferencias no ve | Alza nacional fuera de la temporada normal | Prueba nacional: 2026 contra 2018–2025 (INPC) y contra 2025 (PROFECO) ([`prueba_nacional.md`](prueba_nacional.md)) | Sin alza nacional en complementarios; los licores bajan ~3% en las dos bases |
+| Efecto en todo el país, que la diferencia en diferencias no ve | Alza nacional fuera de la temporada normal | Prueba nacional: 2026 contra 2018–2025 sin 2020 (INPC) y contra 2025 (PROFECO) ([`prueba_nacional.md`](prueba_nacional.md)) | Sin alza nacional en complementarios; los licores bajan ~3% en las dos bases |
 
 ## 6. Lo que los datos no pueden responder
 

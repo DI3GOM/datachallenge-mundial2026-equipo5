@@ -6,6 +6,10 @@ Qué hace:
   2. Para cada ciudad exporta en CSV el índice general y los 292 genéricos,
      de ANIO_INICIO a ANIO_FIN, y guarda el archivo tal como lo entrega INEGI.
 
+Salidas (data/raw/inpc_ciudad/):
+  catalogo_series.csv          todas las series de cada ciudad
+  inpc_<nodo>.csv.gz           un archivo comprimido por ciudad
+
 No requiere token. Uso (desde la raíz del repositorio):
     .venv/bin/python code/01_descarga_inpc.py            # descarga lo que falte
     .venv/bin/python code/01_descarga_inpc.py --rehacer  # vuelve a bajar todo

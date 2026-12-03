@@ -24,6 +24,8 @@ PROFECO (2025 y 2026, todas las tiendas del país)
   en 2025]. Se comparan los productos complementarios contra los placebo, permutando las
   etiquetas entre productos.
 
+Entradas: data/clean/inpc_ciudad_generico.parquet y data/clean/profeco_precios.parquet
+
 Salidas:
   output/tables/nacional_inpc_genericos.csv
   output/tables/nacional_inpc_grupos.csv

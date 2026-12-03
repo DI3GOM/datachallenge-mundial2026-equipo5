@@ -34,7 +34,7 @@ Ver [Segunda fuente: PROFECO](#segunda-fuente-profeco-quién-es-quién-en-los-pr
 
 **Virtudes:**
 - Es oficial, público y se puede replicar sin token.
-- Viene cada quincena, lo bastante fino para un evento de unas 4 semanas.
+- Viene cada quincena, lo bastante fino para los partidos en México, que abarcaron unas 4 semanas (11 de junio al 5 de julio).
 - Trae 52 ciudades no sede que sirven de control.
 
 **Limitaciones:**
@@ -108,7 +108,7 @@ y_cjt = α_cj + δ_jt + β · Sede_c · Mundial_t + γ · Sede_c · Después_t +
 **Inferencia.** Con solo 3 ciudades tratadas, el error estándar agrupado por ciudad no es confiable (Conley y Taber, 2011; MacKinnon y Webb, 2017). Se reporta, pero las conclusiones se basan en:
 1. **Permutación exacta de Fisher.** Se asigna "sede" a cada una de las C(55,3) = 26,235 tripletas de ciudades.
 2. **Intervalos al 95% de Conley y Taber.** Usan las C(52,3) = 22,100 tripletas de ciudades de control.
-3. **Wild cluster bootstrap restringido** (WCR-t, Rademacher, 9,999 réplicas). Con pocas tratadas suele ser conservador.
+3. **Wild cluster bootstrap restringido** (WCR-t). Repite la estimación 9,999 veces cambiando al azar el signo de los residuos de cada ciudad (pesos de Rademacher). Con pocas tratadas suele ser conservador.
 
 El panel está balanceado, así que β de la regresión es exactamente la diferencia en diferencias de promedios por ciudad. El script lo verifica y por eso la permutación puede ser exacta.
 
@@ -144,7 +144,7 @@ Detalle e interpretación en [`docs/robustez.md`](docs/robustez.md).
 ## Prueba nacional (`code/08_prueba_nacional.py`)
 
 La diferencia en diferencias no ve un efecto que haya ocurrido en todo el país. Esta prueba lo busca:
-- **INPC:** compara el cambio de precios de mar–may a jun–1Q jul de 2026 contra el de 2018–2025, genérico por genérico, en 275 genéricos.
+- **INPC:** compara el cambio de precios de mar–may a jun–1Q jul de 2026 contra el de 2018–2025 sin 2020 (COVID), genérico por genérico, en 275 genéricos.
 - **PROFECO:** compara 2026 contra 2025 en todas las tiendas.
 
 **Resultado:**
@@ -170,8 +170,8 @@ ocupación separadas en residentes en México y no residentes.
 - Tarda ~40 minutos la primera vez.
 
 **Resultado:**
-- Durante las semanas de partidos, los turistas **no residentes** por cuarto disponible subieron ~37% más de lo normal en las sedes (p = 0.06); los residentes en México, ~7% (no significativo).
-- La ocupación hotelera subió 5–6 puntos en Guadalajara y Monterrey, donde subieron los precios de servicios, y no en CDMX, donde no subieron.
+- Durante las semanas de partidos, los turistas **no residentes** por cuarto disponible subieron ~37% más de lo normal en las sedes (p = 0.065, casi significativo); los residentes en México, ~7% (no significativo).
+- Frente a marzo–mayo, la ocupación hotelera subió 5–6 puntos en Guadalajara y Monterrey, donde subieron los precios de servicios, y no en CDMX, donde no subieron. No es significativa (p de 0.21 a 0.32) y frente a solo mayo desaparece, así que es un patrón sugerente, no una prueba.
 
 Detalle y advertencias en [`docs/turistas.md`](docs/turistas.md).
 
@@ -201,16 +201,22 @@ dispersión del precio entre tiendas; la ciudad, 31%.
 Detalle en [`docs/profeco.md`](docs/profeco.md) (estimación y robustez) y
 [`docs/profeco_eda.md`](docs/profeco_eda.md) (análisis exploratorio).
 
-**Cómo se descarga.** El servidor de datos abiertos rechaza descargas automáticas, así que los CSV se bajan a mano:
-1. Abran las dos páginas de arriba y den clic en "Descargar" en cada quincena. Son ~200 MB por archivo.
-2. Muevan los archivos a `data/raw/profeco/`, sin cambiarles el nombre. La lista está en `config.PROFECO_ARCHIVOS`.
+**Datos crudos en el repositorio.** Los 24 archivos quincenales que se usan están en
+`data/raw/profeco/`, tal como los publica PROFECO pero comprimidos con gzip (`.csv.gz`,
+~13 MB cada uno; sin comprimir pesan ~165 MB, más que el límite de GitHub).
+`05_profeco_limpieza.py` los lee así, sin descomprimirlos. Los datos son abiertos
+(datos.gob.mx) y se redistribuyen citando a PROFECO como fuente.
 
-Esa carpeta no se sube al repositorio. Al repositorio solo suben los productos de análisis ya filtrados:
+**Cómo se descargan de la fuente original.** El servidor de datos abiertos rechaza descargas automáticas, así que los CSV se bajan a mano:
+1. Abran las dos páginas de arriba y den clic en "Descargar" en cada quincena. Son ~165 MB por archivo.
+2. Muevan los archivos a `data/raw/profeco/`, sin cambiarles el nombre. Basta con las 24 quincenas de `config.PROFECO_ARCHIVOS`; el script ignora cualquier otro archivo y, si hay un `.csv` y un `.csv.gz` de la misma quincena, usa el comprimido.
+
+Quedan fuera 7 archivos de 2025 que el servidor cortaba a la mitad (la lista está en `code/config.py`); ninguno entra en el diseño principal.
+
+Los productos de análisis ya filtrados también están en el repositorio:
 - `data/clean/profeco_precios.parquet` (4 MB)
 - `data/clean/profeco_tiendas.csv`
 - `data/clean/profeco_productos.csv`
-
-Faltan 7 archivos de 2025 que el servidor cortaba a la mitad; ninguno entra en el diseño principal.
 
 **Salidas** (`code/05_profeco_limpieza.py`, `code/05b_profeco_eda.py` y `code/06_profeco_estimacion.py`):
 - `output/tables/profeco_eda_*.csv` y `output/figures/eda_profeco_*.png` (análisis exploratorio)
@@ -245,10 +251,11 @@ code/
   11_turistas.py          choque de turistas en las sedes y relación con los precios → output/
 data/
   raw/inpc_ciudad/        catálogo de series y un CSV.gz por ciudad (tal como lo entrega INEGI)
-  raw/profeco/            CSV completos de PROFECO (no se suben; ver arriba cómo bajarlos)
+  raw/profeco/            CSV completos de PROFECO, comprimidos (.csv.gz), uno por quincena
   raw/datatur/            respuestas del monitoreo hotelero de DataTur, sin modificar
   clean/                  inpc_ciudad_generico.parquet (todo), inpc_analisis.csv (selección)
-                          y profeco_precios.parquet, profeco_tiendas.csv, profeco_productos.csv
+                          profeco_precios.parquet, profeco_tiendas.csv, profeco_productos.csv
+                          y datatur_semanal.csv
 output/
   figures/  tables/
 docs/                     metodologia.md (paso a paso), datos_y_pregunta.md (cómo encajan las dos bases), eda.md, robustez.md,
@@ -269,17 +276,17 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python code/03b_eda.py
 .venv/bin/python code/04_estimacion.py      # ~5 s
 .venv/bin/python code/07_robustez.py        # ~1 s; usa la tabla de volatilidad de 03b_eda.py
-# PROFECO: primero bajen los CSV a data/raw/profeco/ (ver arriba)
+# PROFECO: usa los CSV comprimidos de data/raw/profeco/
 .venv/bin/python code/05_profeco_limpieza.py   # ~1 min
 .venv/bin/python code/05b_profeco_eda.py       # ~15 s
 .venv/bin/python code/06_profeco_estimacion.py # ~15 s; usa la tabla de volatilidad de 05b
 .venv/bin/python code/08_prueba_nacional.py    # ~3 s; usa el panel del INPC y el de PROFECO
-.venv/bin/python code/09_figuras_reporte.py    # figura y tablas del reporte (después de 04–07)
+.venv/bin/python code/09_figuras_reporte.py    # figuras y tablas del reporte (después de 04–08)
 .venv/bin/python code/10_datatur.py            # ~40 min la primera vez (servidor lento)
 .venv/bin/python code/11_turistas.py           # usa también el panel del INPC
 ```
 
-Las dos tablas del reporte (`output/tables/rep_tabla1_resultados.tex` y
+Las tres tablas del reporte (`output/tables/rep_tabla0_significancia.tex`, `rep_tabla1_resultados.tex` y
 `rep_tabla2_heterogeneidad.tex`) las escribe `09_figuras_reporte.py` a partir de los CSV de
 resultados, y `reporte.tex` las incluye con `\input`; no se editan a mano. El reporte se compila
 con [Tectonic](https://tectonic-typesetting.github.io/) (o cualquier distribución de LaTeX con
@@ -304,7 +311,7 @@ Todo lo que aparece en el reporte (`docs/reporte/reporte.pdf`) se replica con lo
 - prueba nacional (`08`);
 - figuras y tablas del reporte (`09`).
 
-El análisis de turistas con DataTur (`10`, `11`) está completo en el repositorio; el reporte solo cita la ocupación hotelera por sede (sección f).
+El análisis de turistas con DataTur (`10`, `11`) está completo en el repositorio; el reporte describe la fuente en la sección (b) y cita la ocupación hotelera por sede en la (f).
 
 **Extensiones posibles que no se hicieron:**
 - usar los ponderadores del INPC 2024 para traducir el efecto a gasto de los hogares;

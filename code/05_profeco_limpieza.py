@@ -1,8 +1,10 @@
 """Limpieza de PROFECO "Quién es Quién en los Precios" (QQP), 2025–2026.
 
-Entrada: los CSV completos en data/raw/profeco/ (unos 200 MB cada uno; no se suben al
-repositorio, ver README para descargarlos).
-Salida (sí se sube):
+Entrada: los CSV completos de PROFECO en data/raw/profeco/, uno por quincena
+(config.PROFECO_ARCHIVOS). El repositorio los trae comprimidos (.csv.gz, ~13 MB cada uno);
+también funciona con los .csv sin comprimir tal como los baja PROFECO (~165 MB cada uno).
+Si están los dos, usa el comprimido.
+Salida:
 - data/clean/profeco_precios.parquet: precio promedio por tienda × producto × quincena.
 - data/clean/profeco_tiendas.csv: una fila por tienda, con su ubicación, si está en una
   sede y su distancia al estadio y al Fan Fest.
@@ -68,9 +70,17 @@ def seleccion():
     return sel
 
 
+def ruta_archivo(archivo):
+    """Ruta del archivo de PROFECO: primero el comprimido (.csv.gz), si no, el .csv; None si no está."""
+    for ruta in (C.RAW_PROFECO / f"{archivo}.gz", C.RAW_PROFECO / archivo):
+        if ruta.exists():
+            return ruta
+    return None
+
+
 def leer(archivo, sel):
     """Lee un CSV, filtra los productos de interés y asigna la quincena."""
-    ruta = C.RAW_PROFECO / archivo
+    ruta = ruta_archivo(archivo)
     with warnings.catch_warnings(record=True) as avisos:
         warnings.simplefilter("always")
         df = pd.read_csv(ruta, encoding="utf-8-sig", usecols=COLUMNAS, engine="pyarrow",
@@ -165,7 +175,7 @@ def tiendas(df):
 
 def main():
     sel = seleccion()
-    presentes = [a for a in C.PROFECO_ARCHIVOS if (C.RAW_PROFECO / a).exists()]
+    presentes = [a for a in C.PROFECO_ARCHIVOS if ruta_archivo(a) is not None]
     faltan = sorted(set(C.PROFECO_ARCHIVOS) - set(presentes))
     print(f"Archivos encontrados: {len(presentes)} de {len(C.PROFECO_ARCHIVOS)}")
     if faltan:

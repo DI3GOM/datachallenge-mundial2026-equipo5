@@ -10,7 +10,7 @@ Las cifras y gráficas salen de `code/05_profeco_limpieza.py` y `code/06_profeco
 - Cerveza, refrescos, agua, botanas, licores y pollo rostizado: **+0.19%** (IC 95%: −0.44 a +0.75; p = 0.54).
 - Los productos placebo (detergentes, papel higiénico, aceite, arroz y leche) dan +0.22% (p = 0.39). Es decir, lo mismo que los complementarios.
 - **Esto confirma con otra base lo que da el INPC para los bienes comerciables** (−0.57%, p = 0.67). El intervalo de PROFECO es angosto: descarta alzas de más de ~0.8%.
-- **PROFECO no cubre restaurantes, bares ni transporte**, que es donde el INPC sí muestra un alza (+1.8% en servicios). Entonces no sirve para confirmar ese resultado. Lo que sí refuerza es la heterogeneidad: los servicios locales suben y los bienes que se venden en cadenas nacionales no.
+- **PROFECO no cubre restaurantes, bares ni transporte**, que es donde el INPC sí muestra un alza (+1.8% en servicios). Entonces no sirve para confirmar ese resultado. Lo que sí refuerza es la heterogeneidad: en los servicios locales hay evidencia moderada de un alza (+1.8%, p = 0.097, que empezó en marzo de 2026) y los bienes que se venden en cadenas nacionales no suben.
 
 ## 1. La base
 
@@ -20,7 +20,7 @@ Las cifras y gráficas salen de `code/05_profeco_limpieza.py` y `code/06_profeco
 | **Quién lo recaba** | Personal de PROFECO visita tiendas (supermercados, tiendas de conveniencia, departamentales, mercados) en las principales ciudades del país y registra el precio de cada producto |
 | **Unidad** | Precio en pesos de un producto (marca y presentación) en una tienda, en un día |
 | **Cobertura descargada** | 24 de los 31 archivos quincenales publicados de 2025 y 2026; ver la sección 5 |
-| **Muestra de análisis** | 651 tiendas (276 en sedes: 223 CDMX, 26 Guadalajara, 27 Monterrey; 375 de control en 30 ciudades), 691 productos, 1.4 millones de precios tienda × producto × quincena |
+| **Muestra de análisis** | 651 tiendas (276 en sedes: 223 CDMX, 26 Guadalajara, 27 Monterrey; 375 de control en 30 ciudades, de las que 29 entran a la estimación por tener al menos 30 pares), 691 productos, 1.4 millones de precios tienda × producto × quincena |
 | **Ligas** | [2025](https://www.datos.gob.mx/dataset/programa_quien_es_quien_precios_2025) y [2026](https://www.datos.gob.mx/dataset/programa_quien_es_quien_precios_2026) |
 
 **Virtudes frente al INPC:**
@@ -90,7 +90,7 @@ Son las mismas pruebas que `07_robustez.py` hace con el INPC (ver `robustez.md`)
 | Base larga: ene 2025–may 2026 | −0.45 | −2.62 a 1.42 | 0.37 |
 | Base 2026: ene, feb y may | 0.02 | −0.85 a 1.37 | 0.97 |
 | "Durante" incluye la 2Q jul (final) | 0.23 | −0.37 a 0.74 | 0.43 |
-| Tendencia lineal por tienda×producto | −1.67 | −4.45 a −0.02 | 0.14 |
+| Tendencia lineal por tienda×producto | −1.67 | −4.45 a −0.01 | 0.14 |
 | Control sin frontera norte | 0.26 | −0.35 a 0.75 | 0.36 |
 | Control incluye ciudades vecinas | 0.20 | −0.68 a 0.81 | 0.61 |
 | Control: mitad de ciudades menos ruidosas | 0.20 | −0.33 a 0.90 | 0.58 |
@@ -119,16 +119,16 @@ Tabla completa (también complementarios y placebo): [`profeco_robustez.csv`](..
 - **Limitación:** en Monterrey solo hay 2–3 tiendas cerca, y en Guadalajara solo 2 cerca del estadio.
 - Tabla: [`profeco_heterogeneidad_distancia.csv`](../output/tables/profeco_heterogeneidad_distancia.csv)
 
-**Cómo leerlo:** las cadenas nacionales (Walmart, Soriana, Oxxo, Chedraui) fijan precios casi iguales en todo el país (DellaVigna y Gentzkow, 2019, encuentran lo mismo en EE. UU.). Un choque de demanda local de unas semanas no les mueve el precio de lista. Los servicios locales (restaurantes, bares, estacionamiento) sí pueden ajustar. Esto apoya la heterogeneidad del INPC: servicios +1.8%, bienes comerciables sin cambio.
+**Cómo leerlo:** las cadenas nacionales (Walmart, Soriana, Oxxo, Chedraui) fijan precios casi iguales en todo el país (DellaVigna y Gentzkow, 2019, encuentran lo mismo en EE. UU.). Un choque de demanda local de unas semanas no les mueve el precio de lista. Los servicios locales (restaurantes, bares, estacionamiento) sí pueden ajustar. Esto apoya la heterogeneidad del INPC: servicios +1.8% (evidencia moderada, p = 0.097), bienes comerciables sin cambio.
 
 ## 5. Cómo se descargaron y limpiaron los datos
 
 **Descarga:**
-- Los CSV completos (~200 MB cada uno, ~5 GB los 31) **no se suben al repositorio**. Viven en `data/raw/profeco/`, que está en `.gitignore`.
-- Para reproducir, hay que bajarlos a mano desde las páginas de datos abiertos (ligas en la sección 1) con el botón "Descargar" de cada quincena. El servidor rechaza descargas automáticas (curl o scripts).
-- La lista de archivos esperados está en `config.PROFECO_ARCHIVOS`.
-- **Faltan 7 de 31:** 01-2025_02, 02-2025_01, 02-2025_02, 03-2025_02, 07-2025_02, 08-2025_01 y 08-2025_02. El servidor cortaba esas descargas a la mitad. Ninguna entra en el diseño principal; solo darían más quincenas al estudio de evento.
-- `05_profeco_limpieza.py` funciona con los archivos que encuentre y avisa cuáles faltan.
+- Los 24 CSV completos que se usan **están en el repositorio**, en `data/raw/profeco/`, comprimidos con gzip (~13 MB cada uno, ~300 MB en total). Sin comprimir pesan ~165 MB cada uno, más que el límite de GitHub.
+- Para bajarlos de nuevo de la fuente original hay que hacerlo a mano desde las páginas de datos abiertos (ligas en la sección 1), con el botón "Descargar" de cada quincena. El servidor rechaza descargas automáticas (curl o scripts).
+- La lista de las 24 quincenas que se usan está en `config.PROFECO_ARCHIVOS`.
+- **Quedan fuera 7 de 31:** 01-2025_02, 02-2025_01, 02-2025_02, 03-2025_02, 07-2025_02, 08-2025_01 y 08-2025_02. El servidor cortaba esas descargas a la mitad. Ninguna entra en el diseño principal. Si se agregaran a la lista, cambiarían el estudio de evento y las pruebas que usan toda la historia (base larga, tendencia lineal) y el análisis exploratorio.
+- `05_profeco_limpieza.py` usa solo los archivos de esa lista (comprimidos o no; si están los dos, el comprimido), así que bajar archivos de más no cambia nada, y avisa si falta alguno.
 
 **Limpieza (`05_profeco_limpieza.py`):**
 - **Acentos:** cada archivo los escribe distinto: sin acento ("Basicos"), con "?" en su lugar ("Bal?n", junio 2026) o con acento ("Básicos", julio 2026). Productos y tiendas se identifican con una clave que quita acentos, signos, vocales y la letra n, para que las tres versiones coincidan.

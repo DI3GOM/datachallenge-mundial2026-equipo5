@@ -19,9 +19,7 @@ diferencias:
 
 **No trae ventas.** La consigna dice "y/o", así que con precios basta.
 
-**Pendientes:**
-1. Ponderadores del INPC, para traducir el efecto a gasto de los hogares.
-2. Decidir si agregamos más genéricos complementarios que ya están descargados.
+**Extensiones que no se hicieron** (ver el README): usar los ponderadores del INPC para traducir el efecto a gasto de los hogares, y agregar más genéricos complementarios a la estimación principal.
 
 ## 1. Lo que pide la consigna, punto por punto
 
@@ -42,7 +40,7 @@ diferencias:
 
 ## 2. Cobertura
 
-- **Panel completo:** 3,216,805 observaciones (55 ciudades × 292 genéricos × 212 quincenas).
+- **Panel completo:** 3,216,805 observaciones de 55 ciudades, 292 genéricos y 212 quincenas. No todas las combinaciones existen (por ejemplo, no hay metro en todas las ciudades), por eso son menos que 55 × 292 × 212.
 - **Celdas sin dato o en cero en los CSV de INEGI:**
   - 5.2% vienen como "N/E" (sin dato).
   - 0.4% vienen en cero. INEGI pone 0 cuando el genérico no existe en esa ciudad, por ejemplo metro en ciudades sin metro. Se eliminan en la limpieza.
@@ -82,7 +80,7 @@ Cambios quincenales por ciudad, 2025–2026. Tabla: [`eda_cambios_quincenales.cs
 - **Consecuencia para la inferencia:**
   - La prueba de permutación compara a las sedes con tripletas de ciudades más ruidosas.
   - Por eso sus p-valores son **conservadores**: es más difícil rechazar de lo que debería.
-  - Es una limitación a mencionar en el reporte. Una opción de robustez es permutar solo entre ciudades grandes.
+  - Por eso una prueba de robustez usa solo las 26 ciudades de control menos ruidosas (ver [`robustez.md`](robustez.md)).
 - Tabla: [`eda_volatilidad_ciudades.csv`](../output/tables/eda_volatilidad_ciudades.csv)
 
 ## 5. Estacionalidad propia de las sedes: placebo por año
@@ -102,6 +100,7 @@ Para cada año calculamos la misma diferencia en diferencias que usaríamos con 
   - 2026 es el único año en que subieron.
   - Comparado con el patrón normal, el Mundial equivale a unos +1.5 pp (0.82 − (−0.71)).
   - Visto como permutación entre años, 2026 queda en primer lugar de 9 (p ≈ 0.11).
+  - Este es un cálculo preliminar contra 2018–2025. La triple diferencia final usa 2020–2025 y da 1.40 (p = 0.13) con esta base y 2.78 (p = 0.03) con la base larga; ver [`robustez.md`](robustez.md).
 - **Bienes comerciables y placebos:** 2026 queda dentro del rango de los años normales.
 - **Para la estimación:**
   - Una comparación ingenua contra los meses previos **subestima** el efecto en servicios.
@@ -115,7 +114,7 @@ Para cada año calculamos la misma diferencia en diferencias que usaríamos con 
 - **Servicios y bienes:** de 2018 a 2025 subieron menos en las sedes que en el resto. La brecha cae unos 6–7 pp en servicios y en bienes.
 - **Placebos:** pasa lo contrario.
 - **Consecuencia:** hay tendencias distintas de largo plazo. No conviene usar una ventana de comparación muy larga sin controlarlas. Por eso la estimación usa 2025–2026, y la robustez debe incluir tendencias lineales o ventanas más cortas.
-- **2026:** la brecha de servicios sube desde enero–marzo, antes del torneo, y se mantiene. Es el mismo escalón que muestra el estudio de evento. Puede ser anticipación (negocios que ajustan precios antes del Mundial) o un choque local; hay que discutirlo en el reporte.
+- **2026:** la brecha de servicios sube en marzo, antes del torneo, y se mantiene. Es el mismo escalón que muestra el estudio de evento. Puede ser anticipación (negocios que ajustan precios antes del Mundial) o un choque local; el reporte lo discute en la sección (e).
 
 ## 7. Qué falta o se puede mejorar
 
@@ -135,7 +134,7 @@ Para cada año calculamos la misma diferencia en diferencias que usaríamos con 
 4. **Ventana del tratamiento.**
    - La consigna ubica el torneo entre el 11 de junio y el 19 de julio. El último partido en México fue el 5 de julio.
    - Nuestro "durante" son las quincenas con partidos en México (1Q jun–1Q jul). La 2Q jul (con la final) queda en "después".
-   - Vale la pena una prueba de sensibilidad que la incluya en "durante".
-5. **Actualizar la base antes de entregar.**
-   - INEGI publica la 1Q nov 2026 a finales de noviembre.
-   - Hay que correr `01_descarga_inpc.py --rehacer`. Sin `--rehacer`, el script salta los archivos que ya existen y no baja la quincena nueva. Después se corren de nuevo los scripts 02 a 04.
+   - La prueba de robustez que la incluye en "durante" da 1.62% (p = 0.11); ver [`robustez.md`](robustez.md).
+5. **Quincenas nuevas.**
+   - Los datos llegan a la 2Q oct 2026, la última publicada al descargarlos.
+   - Para agregar quincenas nuevas hay que correr `01_descarga_inpc.py --rehacer` (sin `--rehacer`, el script salta los archivos que ya existen) y después los scripts 02 a 09.

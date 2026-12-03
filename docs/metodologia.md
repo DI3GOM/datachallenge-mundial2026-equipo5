@@ -105,7 +105,7 @@ Todas las ciudades tienen todos los genéricos en todas las quincenas: el panel 
 | Monterrey | 6.92% |
 | Promedio de las 3 sedes | 6.11% |
 | Promedio de las 52 ciudades de control | 4.30% |
-| **β = 6.11 − 4.30** | **1.80%** |
+| **β = 6.11 − 4.30** (sin redondear: 6.106 − 4.302) | **1.80%** |
 
 Los precios de los servicios subieron en todo el país, pero en las sedes subieron 1.8 puntos más. En CDMX el cambio fue casi igual al del resto (4.44 contra 4.30); el efecto viene de Guadalajara y Monterrey.
 
@@ -177,7 +177,7 @@ En las tablas y en la Figura 2 del reporte, los p menores a 0.05 van en negritas
 - Turistas no residentes por cuarto, DataTur: +37% (p 0.065).
 - Otras variantes de servicios sin avión: incluir la final (p 0.075) y quitar las ciudades vecinas (p 0.072).
 - Complementarios con tendencia lineal (p 0.059).
-- Monterrey en PROFECO (p 0.09).
+- Pantallas y audio en Monterrey, PROFECO: +4.5% (p 0.087 o 0.095, según cuántas ciudades de control tienen datos).
 - Una quincena suelta en cada estudio de evento, INPC y PROFECO (p 0.086 y 0.092).
 
 **No significativos:** todo lo demás. Esto incluye:
@@ -221,7 +221,7 @@ El tamaño de β depende de contra qué periodo comparamos:
 
 | Comparación | Servicios | Servicios sin avión |
 |---|---|---|
-| Base larga (ene 2025–may 2026) | 1.80 (p 0.10) | 1.10 (p 0.06) |
+| Base larga (ene 2025–may 2026) | 1.80 (p 0.097) | 1.10 (p 0.06) |
 | Base corta (mar–may 2026) | 0.82 (p 0.27) | 0.24 (p 0.56) |
 | Solo mayo 2026 | 0.58 (p 0.41) | −0.23 (p 0.46) |
 
@@ -255,7 +255,7 @@ Resultados en servicios:
 |---|---|---|---|
 | Mundial falso 2025, base larga | −1.87 (p 0.09) | −0.50 | −0.82 |
 | Mundial falso 2025, base corta | −0.84 (p 0.22) | 0.13 | −1.05 |
-| Triple diferencia, base larga | **2.78 (p 0.03)** | 1.49 (p 0.05) | 0.11 |
+| Triple diferencia, base larga | **2.78 (p 0.03)** | **1.49 (p 0.048)** | 0.11 |
 | Triple diferencia, base corta | 1.40 (p 0.13) | 0.48 (p 0.28) | 0.60 |
 
 El "Mundial falso" de 2025 con base larga da −1.87: en un verano normal, las sedes se quedan atrás. Por eso la triple diferencia, que descuenta eso, da más que el β principal.
@@ -358,7 +358,7 @@ En bienes podemos descartar alzas de más de ~0.8%. En servicios, solo veríamos
 
 | Número | Archivo (`output/tables/`) | Script |
 |---|---|---|
-| Servicios 1.80, IC [−0.35, 3.83], p 0.10; bienes −0.57; placebo 0.10 | `tab_did_principal.csv` | `04_estimacion.py` |
+| Servicios 1.80, IC [−0.35, 3.83], p 0.097; bienes −0.57; placebo 0.10 | `tab_did_principal.csv` | `04_estimacion.py` |
 | p de tendencias previas (0.37, 0.39, 0.94) | se imprime al correr el script | `04_estimacion.py` |
 | Promedios 0.62 y −1.18 de la Figura 1 | `tab_estudio_evento.csv` | `04_estimacion.py` (los dibuja `09_figuras_reporte.py`) |
 | Base corta 0.82; triple diferencia 2.78 y 1.40; sin avión 1.10 y 0.24; Mundial falso −1.87 | `tab_robustez.csv` | `07_robustez.py` |

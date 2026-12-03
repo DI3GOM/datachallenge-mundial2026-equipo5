@@ -7,6 +7,6 @@ __pycache__/
 .env
 *.token
 
-# Archivos completos de PROFECO (Quién es Quién en los Precios): ~200 MB cada uno.
-# Se descargan con las instrucciones del README; al repositorio solo sube la versión filtrada.
-data/raw/profeco/
+# Archivos completos de PROFECO (Quién es Quién en los Precios) sin comprimir: ~165 MB cada
+# uno, más que el límite de GitHub. Al repositorio suben comprimidos (.csv.gz, ~13 MB cada uno).
+data/raw/profeco/*.csv

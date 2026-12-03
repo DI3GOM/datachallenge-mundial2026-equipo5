@@ -14,7 +14,7 @@ Es el mismo análisis que [`eda.md`](eda.md) hace con el INPC, más una sección
   - las coordenadas de cada tienda;
   - la posibilidad de comparar la misma cadena entre ciudades.
 - **Lo que tiene en contra:**
-  - menos ciudades de control (30);
+  - menos ciudades de control (30; 29 entran a la estimación);
   - pocas tiendas en Guadalajara y Monterrey (26 y 27);
   - huecos en 2026: no hay 1Q feb, marzo, abril ni de agosto en adelante;
   - solo dos años de historia.
@@ -54,13 +54,13 @@ Es el mismo análisis que [`eda.md`](eda.md) hace con el INPC, más una sección
 
 ![Rigidez](../output/figures/eda_profeco_rigidez.png)
 
-- **Rigidez:** entre dos quincenas seguidas, el precio del mismo producto en la misma tienda no cambia en 60–73% de los casos.
+- **Rigidez:** entre dos quincenas seguidas, el precio del mismo producto en la misma tienda no cambia en la mayoría de los casos: de 59% (cerveza) a 73% (agua, botanas, refrescos); las pantallas cambian más.
   - Refrescos, botanas y agua: ~72%.
   - Cerveza: 59%.
   - Pantallas: 47%, por las promociones.
   - Artículos de futbol: 99%.
 - **Tamaño de los cambios:** la desviación estándar es de 5–7% en bebidas, botanas y placebos, y de 12–13% en licores y pantallas. Esos dos grupos son los más ruidosos.
-- **Las tiendas de las sedes cambian de precio un poco menos que las del control,** 3–6 puntos más de quincenas sin cambio. Por ejemplo, cerveza: 62% contra 57%.
+- **Las tiendas de las sedes cambian de precio menos que las del control:** de 6 a 10 puntos más de quincenas sin cambio (por ejemplo, cerveza: 62% contra 57%; licores: 70% contra 60%). Las pantallas son la excepción: en las sedes cambian más (44% contra 48% sin cambio).
 - **Los placebos se mueven parecido a los complementarios.** Sirven para calibrar el ruido.
 - Tabla: [`profeco_eda_cambios.csv`](../output/tables/profeco_eda_cambios.csv)
 
@@ -79,7 +79,7 @@ Es el mismo análisis que [`eda.md`](eda.md) hace con el INPC, más una sección
 - **Pero las sedes no son más caras dentro de la misma cadena.**
   - En las 7,792 combinaciones con tiendas en sedes y en control, la diferencia sede − control tiene **mediana 0.0% y media +0.16%**.
   - En 35% de los casos los precios son iguales (±1%), y en 72% difieren menos de 5%.
-- **Implicación:** el precio de un refresco o una cerveza lo decide la cadena para una región amplia, no la tienda según su demanda local. Eso explica por qué los bienes no responden al Mundial, mientras que restaurantes, bares y estacionamientos, que fijan su precio localmente, sí.
+- **Implicación:** el precio de un refresco o una cerveza lo decide la cadena para una región amplia, no la tienda según su demanda local. Eso explica por qué los bienes no responden al Mundial, mientras que restaurantes, bares y estacionamientos fijan su precio localmente y podrían responder. En el INPC, el estacionamiento sube +4.0% (no significativo solo) y los restaurantes no (−0.4%).
 - Tablas:
   - [`profeco_eda_precios_uniformes.csv`](../output/tables/profeco_eda_precios_uniformes.csv)
   - [`profeco_eda_precios_uniformes_cadena.csv`](../output/tables/profeco_eda_precios_uniformes_cadena.csv)

@@ -27,6 +27,10 @@ intervalo de Conley–Taber con tripletas de control. Cada prueba cambia una sol
      larga (ene del año anterior–may) también quita su tendencia. Las dos versiones usan
      los mismos años de comparación.
 
+Entradas: data/clean/inpc_analisis.csv, output/tables/eda_volatilidad_ciudades.csv (de
+          03b_eda.py) y output/tables/tab_did_principal.csv (de 04_estimacion.py, para
+          comprobar que la fila principal coincide)
+
 Salidas:
   output/tables/tab_robustez.csv
   output/figures/fig_robustez.png
@@ -181,6 +185,12 @@ def verificar_principal(tab):
 COLORES = {"Servicios": est.AZUL, "Bienes comerciables": "#eb6834", "Placebo": est.GRIS}
 
 
+def p_txt(p):
+    """p con 2 decimales; con 3 si 2 lo dejan justo en un umbral (0.05 o 0.10)."""
+    s = f"{p:.2f}"
+    return f"{p:.3f}" if s in ("0.05", "0.10") else s
+
+
 def fig_robustez(tab):
     paneles = ["Servicios", "Bienes comerciables", "Placebo"]
     titulos = {"Servicios": "Servicios\n(comida y transporte)",
@@ -198,7 +208,7 @@ def fig_robustez(tab):
                     solid_capstyle="round")
             ax.scatter(r.beta, yi, s=34, color=color, zorder=3, edgecolor="white", linewidth=0.8)
             sig = r.p_permutacion < 0.05  # significativo al 5%: en negritas
-            ax.text(r.ic95_sup + 0.15, yi, f"p={r.p_permutacion:.2f}", va="center",
+            ax.text(r.ic95_sup + 0.15, yi, f"p={p_txt(r.p_permutacion)}", va="center",
                     fontsize=8.5, color=est.TEXTO if sig else est.TEXTO2,
                     fontweight="bold" if sig else "normal")
         ax.axhspan(y[0] - 0.5, y[0] + 0.5, color=est.FRANJA, lw=0, zorder=0)

@@ -28,6 +28,8 @@ El panel está balanceado, así que β de la regresión es exactamente la difere
 en diferencias de promedios por ciudad. El script lo verifica y aprovecha eso
 para que la permutación sea exacta y rápida.
 
+Entradas: data/clean/inpc_analisis.csv
+
 Salidas:
   output/tables/tab_did_principal.csv      β y γ por especificación
   output/tables/tab_did_por_generico.csv   β y γ por genérico

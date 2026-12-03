@@ -17,7 +17,8 @@ TAB = ROOT / "output" / "tables"
 # --- Fuente: INEGI, INPC quincenal por ciudad --------------------------------
 # Estructura "Por ciudad" del INPC base 2Q julio 2018, con la actualización de
 # canasta y ponderadores 2024. Es la versión vigente y llega a la quincena más
-# reciente publicada; las series de genéricos empiezan en 2Q julio 2018.
+# reciente publicada. El índice vale 100 en la 2Q julio 2018; la mayoría de las series
+# de genéricos empiezan en la 1Q enero 2018.
 INEGI_ESTRUCTURA_CIUDAD = "112001600060"
 INEGI_API_ESTRUCTURA = "https://www.inegi.org.mx/app/api/inp/datos/Estructura/{}"
 INEGI_EXPORTA = "https://www.inegi.org.mx/app/indicesdepreciosV2/Exportacion.aspx"
@@ -43,7 +44,7 @@ FRONTERA_NORTE = [
     "Tijuana, B.C.", "Mexicali, B.C.", "Cd. Juárez, Chih.", "Cd. Acuña, Coah.", "Matamoros, Tamps.",
 ]
 
-# Los 13 partidos jugados en México (fuentes: ESPN y calendario oficial; ver README).
+# Los 13 partidos jugados en México (fuentes: ESPN y Grupo Animal; ver README).
 PARTIDOS = [
     # fecha, sede, fase, partido, juega México
     (date(2026, 6, 11), "CDMX", "Grupo A", "México 2-0 Sudáfrica", True),
@@ -118,10 +119,15 @@ PROFECO_DATASETS = {
     2025: "https://www.datos.gob.mx/dataset/programa_quien_es_quien_precios_2025",
     2026: "https://www.datos.gob.mx/dataset/programa_quien_es_quien_precios_2026",
 }
-# Archivos publicados al 18 nov 2026. En 2026 PROFECO no publicó la 1Q feb, marzo, abril
-# ni de agosto en adelante.
+# Las 24 quincenas con las que se armó la base. En 2026 PROFECO no publicó la 1Q feb,
+# marzo, abril ni de agosto en adelante. De 2025 quedan fuera 01-2025_02, 02-2025_01,
+# 02-2025_02, 03-2025_02, 07-2025_02, 08-2025_01 y 08-2025_02, que el servidor cortaba a la
+# mitad. 05_profeco_limpieza.py usa solo esta lista, así que bajar archivos de más no
+# cambia los resultados.
 PROFECO_ARCHIVOS = (
-    [f"{m:02d}-2025_{p:02d}.csv" for m in range(1, 12) for p in (1, 2)]
+    [f"{m:02d}-2025_{p:02d}.csv" for m, p in
+     [(1, 1), (3, 1), (4, 1), (4, 2), (5, 1), (5, 2), (6, 1), (6, 2), (7, 1),
+      (9, 1), (9, 2), (10, 1), (10, 2), (11, 1), (11, 2)]]
     + [f"b{m:02d}_2026_q{p}.csv" for m, p in
        [(1, 1), (1, 2), (2, 2), (5, 1), (5, 2), (6, 1), (6, 2), (7, 1), (7, 2)]]
 )

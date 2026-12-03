@@ -49,11 +49,11 @@ Detalles:
 
 | Choque durante el torneo (sede − control, frente a lo normal) | CDMX | Guadalajara | Monterrey | Promedio | p (promedio) |
 |---|---|---|---|---|---|
-| Turistas no residentes por cuarto | **+44%** | **+30%** | **+38%** | **+37%** | 0.06 |
+| Turistas no residentes por cuarto | +44% | +30% | +38% | +37% | 0.065 |
 | Turistas residentes en México por cuarto | +4% | +10% | +7% | +7% | 0.40 |
 | Turistas en total por cuarto | +10% | +11% | +11% | +11% | 0.17 |
-| Ocupación hotelera (puntos) | −0.6 | **+5.2** | **+6.0** | +3.5 | 0.26 |
-| *Precio de servicios sin avión (INPC)* | *−0.3%* | *+2.0%* | *+1.6%* | | |
+| Ocupación hotelera (puntos) | −0.6 | +5.2 | +6.0 | +3.5 | 0.26 |
+| *Precio de servicios sin avión (INPC)* | *−0.3%* | *+1.9%* | *+1.6%* | | |
 
 Tablas:
 - [`turistas_efecto.csv`](../output/tables/turistas_efecto.csv), que incluye la base "solo mayo"
@@ -62,22 +62,24 @@ Tablas:
 
 ## Cómo leerlo
 
-1. **El Mundial sí trajo visitantes, sobre todo extranjeros.**
+Ninguna cifra de turistas u ocupación es significativa al 5% (en la fila de precios, Guadalajara sí lo es: p = 0.04). El promedio de no residentes es casi significativo (p = 0.065); por sede, los p van de 0.11 a 0.18.
+
+1. **El Mundial sí trajo visitantes, sobre todo extranjeros** (casi significativo).
    - Los turistas no residentes por cuarto subieron ~37% más de lo normal en las sedes.
    - El salto ocurre justo en las semanas de partidos. En Monterrey regresa a lo normal en cuanto termina el torneo.
    - Los residentes en México casi no cambian.
-2. **Los precios subieron donde subió la ocupación.**
-   - En Guadalajara y Monterrey, la ocupación hotelera subió 5–6 puntos más de lo normal, y ahí subieron los precios de servicios (+2.0% y +1.6%).
+2. **Los precios subieron donde subió la ocupación** (un patrón sugerente, no significativo).
+   - En Guadalajara y Monterrey, la ocupación hotelera subió 5–6 puntos más de lo normal, y ahí subieron los precios de servicios (+1.9% y +1.6%).
    - En CDMX llegaron muchos más extranjeros, pero la ocupación total no subió. Es una ciudad enorme, con mucho turismo y viajeros de negocios todo el año, y los visitantes del Mundial parecen haber desplazado a otros huéspedes. Ahí los precios no se movieron.
    - Este patrón apoya que el alza de precios viene de la presión de los visitantes sobre una capacidad fija, y no del entusiasmo de los residentes. CDMX tuvo 4 de los 5 partidos de México y no tuvo alza.
 3. **Cautela:**
    - Son 3 ciudades. El patrón es sugerente, no una prueba.
    - Los efectos de ocupación por sede no son significativos por separado (p de 0.21 a 0.32).
-   - Con la base "solo mayo", el choque de no residentes se mantiene (+30%), pero el de ocupación desaparece.
+   - Con la base "solo mayo", el choque de no residentes se mantiene (+30%, p = 0.17), pero el de ocupación desaparece.
    - El monitoreo solo cuenta huéspedes de hotel. No incluye Airbnb, visitas de un día ni a quienes se quedaron con familiares.
 
-## Cómo usarlo en el reporte
+## Cómo se usa en el reporte
 
-- **En los supuestos (sección e):** confirma que el "tratamiento" sí fue un choque de visitantes, concentrado en extranjeros y en las semanas de partidos.
-- **En la heterogeneidad (sección f):** el alza de precios aparece donde el choque de visitantes presionó la capacidad (Guadalajara y Monterrey), no donde no la presionó (CDMX).
+- **En los datos (sección b):** se describe como tercera fuente, solo para medir visitantes.
+- **En la heterogeneidad (sección f):** el alza de precios aparece donde el choque de visitantes presionó la capacidad (Guadalajara y Monterrey), no donde no la presionó (CDMX). Se aclara que la ocupación no es significativa y que frente a solo mayo desaparece.
 - **Nota:** la ocupación hotelera es la métrica del equipo 1. Aquí la usamos solo como medida del choque de visitantes, no como resultado.
